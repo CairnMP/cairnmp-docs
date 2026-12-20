@@ -1,0 +1,18 @@
+---
+title: IsEnabledForPlayer
+api: MultiplayerExtension.IsEnabledForPlayer
+runs: shared
+---
+
+## Example
+
+```csharp
+foreach (var player in MultiplayerApi.Players)
+    if (extension.IsEnabledForPlayer(player.Id)) ShowScoreCard(player);
+```
+
+## Notes
+
+An optional extension is off for a player who does not have it, or has a
+version your range refuses. See
+[compatibility](/docs/modding/extensions#compatibility).

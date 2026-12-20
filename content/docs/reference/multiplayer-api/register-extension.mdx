@@ -1,0 +1,24 @@
+---
+title: RegisterExtension
+api: MultiplayerApi.RegisterExtension
+runs: shared
+---
+
+## Example
+
+```csharp
+var extension = MultiplayerApi.RegisterExtension(
+    new ExtensionRegistration(
+        "com.yourname.goals", new Version(1, 0, 0))
+    {
+        DisplayName = "Shared Goals",
+        MinimumPeerVersion = new Version(1, 0),
+        Requirement = ExtensionRequirement.Optional,
+    });
+```
+
+## Notes
+
+Register once, at startup, and register every command, state, event and stream
+right after it: every peer must know the same contracts. See
+[register an extension](/docs/modding/extensions).

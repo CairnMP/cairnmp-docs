@@ -1,0 +1,13 @@
+---
+title: AfterCommit
+api: AuthoritativeContext.AfterCommit
+runs: host
+---
+
+## Example
+
+```csharp
+extension.Commit(context => context.AfterCommit(() => PlayHorn()););
+```
+
+Works as [`HostCommandContext.AfterCommit`](/docs/reference/host-command-context/after-commit).

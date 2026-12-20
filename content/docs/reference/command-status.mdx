@@ -1,0 +1,35 @@
+---
+title: CommandStatus
+api: CommandStatus
+members:
+  Committed: "The host accepted the command and published its effects."
+  Rejected: "The handler called `Reject`, or CairnMP refused the command: unknown command, extension off for that player, payload too large, malformed request, rate limit or state limit reached. `Reason` says which."
+  Failed: "The request could not be serialized, or the handler threw."
+  TimedOut: "The host did not answer within 10 seconds."
+  Unavailable: "Not in a session, not admitted by the host yet, the session ended while waiting, or the extension is off for the session."
+---
+
+## Example
+
+```csharp
+addScore.Send(2, result =>
+{
+    switch (result.Status)
+    {
+        case CommandStatus.Committed:
+            break;
+        case CommandStatus.Rejected:
+            extension.AddChatLine(result.Reason);
+            break;
+        case CommandStatus.TimedOut:
+        case CommandStatus.Unavailable:
+            extension.AddChatLine(
+                "The host did not get it. Try again.");
+            break;
+        default:
+            LoggerInstance.Warning(
+                $"add-score failed: {result.Reason}");
+            break;
+    }
+});
+```

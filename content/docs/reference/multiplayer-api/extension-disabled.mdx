@@ -1,0 +1,21 @@
+---
+title: ExtensionDisabled
+api: MultiplayerApi.ExtensionDisabled
+runs: shared
+---
+
+## Example
+
+```csharp
+MultiplayerApi.ExtensionDisabled += (extensionId, reason) =>
+{
+    if (extensionId == extension.Id)
+        LoggerInstance.Error($"Turned off: {reason}");
+};
+```
+
+## Notes
+
+The first argument is the extension ID, the second the reason. After three
+failures in a row, CairnMP turns an extension off on that peer for the rest of
+the session. See [the circuit breaker](/docs/modding/transactions#the-circuit-breaker).

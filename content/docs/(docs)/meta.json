@@ -1,0 +1,22 @@
+{
+  "title": "Documentation",
+  "description": "Play, host, make mods and contribute",
+  "icon": "BookOpen",
+  "root": true,
+  "pages": [
+    "index",
+    "---Getting started---",
+    "introduction",
+    "install",
+    "first-climb",
+    "---Playing---",
+    "players",
+    "hosting",
+    "---Making mods---",
+    "modding",
+    "examples",
+    "---Community---",
+    "support",
+    "contributing"
+  ]
+}

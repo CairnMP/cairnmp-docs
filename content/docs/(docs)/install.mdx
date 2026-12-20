@@ -1,0 +1,61 @@
+---
+title: Install CairnMP
+description: Download the launcher, install the mod, and check your download.
+---
+
+## Requirements
+
+- A 64-bit Windows, macOS (Apple Silicon) or Linux system that runs Cairn. The Steam Deck works too.
+- A legitimate copy of Cairn installed through Steam, for every player.
+- Steam running and an internet connection during the session.
+
+If your PC runs Cairn, it runs the mod: CairnMP adds nothing to the game's own [requirements](https://store.steampowered.com/app/1588550/Cairn). On macOS and Linux, the launcher sets up the runtime Cairn needs, since the game ships for Windows. Intel Macs are not supported yet.
+
+## Install
+
+<Steps>
+<Step>
+
+### Download the launcher
+
+Get it from the [install guide on cairnmultiplayer.com](https://cairnmultiplayer.com/guide): an installer for Windows, a `.dmg` for macOS, and an `.AppImage` or `.deb` for Linux.
+
+</Step>
+<Step>
+
+### Install the mod
+
+Open the launcher and let it install CairnMP into your Cairn installation.
+
+</Step>
+<Step>
+
+### Launch Cairn
+
+Keep Steam open and start the game with the mod installed. The main menu now has a **Multiplayer** entry.
+
+</Step>
+</Steps>
+
+## Stable or beta
+
+The launcher offers a stable build and, from time to time, a beta. Use stable unless you want to test new features. A lobby checks the full mod version, so everyone in it must run exactly the same build.
+
+## Check your download
+
+CairnMP is an unofficial project, and its launcher is not code-signed or notarised:
+
+- **Windows** SmartScreen may show an "unrecognized app" warning.
+- **macOS** refuses the first launch. Open *System Settings › Privacy & Security*, choose **Open Anyway** next to the launcher's name, then confirm. You only do this once.
+
+If macOS says the app "is damaged and can't be opened", the file is not corrupted: older launcher builds were not signed at all. Clear the download quarantine in Terminal, then open the app again:
+
+```bash
+xattr -cr "/Applications/Altum Launcher.app"
+```
+
+The [install guide](https://cairnmultiplayer.com/guide#safety) lists the SHA-256 checksum of each launcher build. If yours differs, do not run the file: download it again, or ask on [Discord](https://discord.gg/mNzWWYPmS4).
+
+<Cards>
+  <Card title="Your first climb" href="/docs/first-climb" description="Host or join a lobby and rope up." />
+</Cards>

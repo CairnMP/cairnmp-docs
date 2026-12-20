@@ -1,0 +1,15 @@
+---
+title: Host commands
+description: Go to a player, or bring one to you.
+---
+
+Two chat commands are for the host only. `/help` lists them on the host's game, and `Tab` completes the player's name.
+
+| Command | What it does |
+| --- | --- |
+| `/tp <player>` | Takes you to that player. They must be walking. |
+| `/bring <player>` | Brings that player to you. You must be walking. |
+
+A player's game refuses the move while they climb, fall or rest in a bivouac, and tells them in the chat. If a command cannot move anyone, it says why.
+
+Mods can move players the same way from the host: see [`TeleportPlayer`](/docs/reference/multiplayer-extension/teleport-player).

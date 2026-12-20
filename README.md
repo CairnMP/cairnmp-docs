@@ -1,45 +1,82 @@
 # cairnmp-docs
 
-This is a Next.js application generated with
-[Create Fumadocs](https://github.com/fuma-nama/fumadocs).
+The documentation of [CairnMP](https://github.com/CairnMP/cairnmp-mod), meant
+for `docs.cairnmultiplayer.com`: how to install and play, how to host, how to
+make a mod with `CairnMultiplayer.Api`, the full API reference, examples, and
+how to get help or contribute.
 
-Run development server:
+Built with [Next.js](https://nextjs.org) and [Fumadocs](https://fumadocs.dev).
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-pnpm dev
-# or
-yarn dev
 ```
 
-Open http://localhost:3000 with your browser to see the result.
+Then open <http://localhost:3000>.
 
-## Explore
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server with hot reload |
+| `npm run build` | Production build, every page prerendered |
+| `npm run start` | Serves the production build |
+| `npm run lint` | ESLint |
+| `npm run types:check` | Generates route types, then type-checks |
+| `npm run api:sync` | Reads the API from a cairnmp-mod checkout and updates the reference |
+| `npm run api:check` | Fails when the reference is behind that checkout |
 
-In the project, you can see:
+## Write a page
 
-- `lib/source.ts`: Code for content source adapter, [`loader()`](https://fumadocs.dev/docs/headless/source-api) provides the interface to access your content.
-- `lib/layout.shared.tsx`: Shared options for layouts, optional but preferred to keep.
+Pages are MDX files under `content/docs/`. The site has two tabs:
 
-| Route                     | Description                                            |
-| ------------------------- | ------------------------------------------------------ |
-| `app/(home)`              | The route group for your landing page and other pages. |
-| `app/docs`                | The documentation layout and pages.                    |
-| `app/api/search/route.ts` | The Route Handler for search.                          |
+| Folder | Tab and section |
+| --- | --- |
+| `content/docs/(docs)/` | **Documentation**: home, getting started, players, hosting, modding guide, examples, support, contributing. The `(docs)` group keeps its pages at `/docs/...`. |
+| `content/docs/reference/` | **API Reference**: one page per type and member, at `/docs/reference/...` |
 
-### Fumadocs MDX
+`(docs)/meta.json` orders the sidebar; `---Name---` entries are its section
+headings. Every page has a `title` and a `description` in its frontmatter.
+Beyond the [Fumadocs components](https://fumadocs.dev/docs/next/markdown)
+(`Callout`, `Cards`, `Steps`, `Tabs`), pages can use `<Since v={2} />` to mark
+something that needs a given API version, and `status: API 2` in the
+frontmatter to show that badge in the sidebar.
 
-Collections are defined with the [Macro API](https://fumadocs.dev/docs/mdx/macro) in `lib/source.ts`.
+## The API reference
 
-Read the [Introduction](https://fumadocs.dev/docs/mdx) for further details.
+`npm run api:sync` parses the public API in `../cairnmp-mod`
+(`CairnMultiplayerMod/Api/*.cs`; set `CAIRNMP_MOD_DIR` to read another
+checkout) and writes:
 
-## Learn More
+- `lib/api/api.json`: every type and member, with its signatures, the code's
+  XML summary, and the API version that added it;
+- one MDX page for each new type or member, and the `meta.json` of each type
+  folder.
 
-To learn more about Next.js and Fumadocs, take a look at the following
-resources:
+Never edit those generated files by hand: change the C# code, then sync. The
+reference pages themselves are yours to write. Their frontmatter says what the
+code cannot:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js
-  features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [Fumadocs](https://fumadocs.dev) - learn about Fumadocs
+| Field | Meaning |
+| --- | --- |
+| `api` | The member the page documents, such as `MultiplayerApi.TryGetPlayer`. Set by the sync. |
+| `runs` | `host` (host only), `shared` (any peer) or `local` (the local player's game) |
+| `gameThread` | `true` when it must be called on the game thread |
+| `members` | Notes for the members of a single-page type that the code leaves without a summary |
+
+The page shows the signature, the parameters and the summary from the code,
+then the MDX body: an **Example** section on every page, and **Notes** when
+there is more to say.
+
+## Where the code lives
+
+| Path | Role |
+| --- | --- |
+| `app/docs/` | The docs layout and page template |
+| `app/global.css` | Colors, fonts, sidebar headings and badges |
+| `components/api/` | The reference: header, signatures, member tables, the filterable index |
+| `components/` | The brand mark, the MDX components, the version badge |
+| `lib/api.ts` | Reads `lib/api/api.json` and builds reference URLs |
+| `lib/source.ts` | The content source, its frontmatter schema and sidebar plugins |
+| `lib/shared.ts` | Site name and URLs |
+| `scripts/sync-api.mjs` | The API reference generator |

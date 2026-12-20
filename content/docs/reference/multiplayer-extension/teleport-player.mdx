@@ -1,0 +1,27 @@
+---
+title: TeleportPlayer
+api: MultiplayerExtension.TeleportPlayer
+runs: host
+gameThread: true
+---
+
+## Example
+
+```csharp
+// In a host command handler: move the sender once the transaction
+// commits.
+context.AfterCommit(() =>
+    extension.TeleportPlayer(context.Sender.Id, StartLine, 90f));
+```
+
+## Notes
+
+- It returns false off the host or the game thread, for a player who is not in
+  game, and for a position outside the world or not a number. A bad position is
+  refused, never thrown.
+- True does not confirm another player's move: read their
+  [pose](/docs/reference/multiplayer-api/try-get-player-pose) to check.
+- A pose's `Position` is at hip height: aim a little beside a climber to keep
+  the two apart.
+
+See [move players](/docs/modding/move-players).

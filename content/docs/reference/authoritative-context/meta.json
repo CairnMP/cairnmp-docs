@@ -1,0 +1,14 @@
+{
+  "title": "AuthoritativeContext",
+  "pages": [
+    "---Methods---",
+    "after-commit",
+    "broadcast",
+    "reject",
+    "remove",
+    "remove-for-player",
+    "send-to",
+    "set",
+    "set-for-player"
+  ]
+}

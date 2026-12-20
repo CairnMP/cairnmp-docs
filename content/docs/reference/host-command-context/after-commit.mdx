@@ -1,0 +1,17 @@
+---
+title: AfterCommit
+api: HostCommandContext.AfterCommit
+runs: host
+---
+
+## Example
+
+```csharp
+context.AfterCommit(() =>
+    extension.TeleportPlayer(context.Sender.Id, StartLine, 90f));
+```
+
+## Notes
+
+Use it for changes to the game itself, which CairnMP cannot roll back. It runs
+only once the managed state has committed.

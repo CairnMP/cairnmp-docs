@@ -1,0 +1,2992 @@
+{
+  "source": {
+    "commit": "a6687c4",
+    "dirty": false
+  },
+  "version": 2,
+  "baselines": [
+    {
+      "api": 1,
+      "ref": "v2.9.2"
+    }
+  ],
+  "types": [
+    {
+      "name": "ExtensionRequirement",
+      "slug": "extension-requirement",
+      "kind": "enum",
+      "generic": "",
+      "declaration": "public enum ExtensionRequirement",
+      "file": "CairnMultiplayerMod/Api/ApiContracts.cs",
+      "since": 1,
+      "memberPages": false,
+      "summary": "Whether peers may join a lobby without this extension.",
+      "members": [
+        {
+          "name": "Optional",
+          "slug": "optional",
+          "kind": "value",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "Optional = 0",
+              "value": "0",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Required",
+          "slug": "required",
+          "kind": "value",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "Required = 1",
+              "value": "1",
+              "since": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CommandStatus",
+      "slug": "command-status",
+      "kind": "enum",
+      "generic": "",
+      "declaration": "public enum CommandStatus",
+      "file": "CairnMultiplayerMod/Api/ApiContracts.cs",
+      "since": 1,
+      "memberPages": false,
+      "summary": "Public outcome of an authoritative command.",
+      "members": [
+        {
+          "name": "Committed",
+          "slug": "committed",
+          "kind": "value",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "Committed = 0",
+              "value": "0",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Rejected",
+          "slug": "rejected",
+          "kind": "value",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "Rejected = 1",
+              "value": "1",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Failed",
+          "slug": "failed",
+          "kind": "value",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "Failed = 2",
+              "value": "2",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "TimedOut",
+          "slug": "timed-out",
+          "kind": "value",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "TimedOut = 3",
+              "value": "3",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Unavailable",
+          "slug": "unavailable",
+          "kind": "value",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "Unavailable = 4",
+              "value": "4",
+              "since": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ExtensionRegistration",
+      "slug": "extension-registration",
+      "kind": "class",
+      "generic": "",
+      "declaration": "public sealed class ExtensionRegistration",
+      "file": "CairnMultiplayerMod/Api/ApiContracts.cs",
+      "since": 1,
+      "memberPages": false,
+      "summary": "Stable identity and compatibility policy of a third-party integration.",
+      "members": [
+        {
+          "name": "ExtensionRegistration",
+          "slug": "constructor",
+          "kind": "constructor",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public ExtensionRegistration(string id, Version version)",
+              "params": [
+                {
+                  "name": "id",
+                  "type": "string"
+                },
+                {
+                  "name": "version",
+                  "type": "Version"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Id",
+          "slug": "id",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public string Id { get; }",
+              "type": "string",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Version",
+          "slug": "version",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public Version Version { get; }",
+              "type": "Version",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "MinimumPeerVersion",
+          "slug": "minimum-peer-version",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public Version MinimumPeerVersion { get; init; }",
+              "type": "Version",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "MaximumPeerVersion",
+          "slug": "maximum-peer-version",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public Version MaximumPeerVersion { get; init; }",
+              "type": "Version",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Requirement",
+          "slug": "requirement",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public ExtensionRequirement Requirement { get; init; }\n    = ExtensionRequirement.Optional;",
+              "type": "ExtensionRequirement",
+              "value": "ExtensionRequirement.Optional",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "DisplayName",
+          "slug": "display-name",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "summary": "The name players read when the mod is missing or does not match, such as \"Custom Gym\". At most 64 characters. Without one, players read the id.",
+          "overloads": [
+            {
+              "signature": "public string DisplayName { get; init; }",
+              "type": "string",
+              "summary": "The name players read when the mod is missing or does not match, such as \"Custom Gym\". At most 64 characters. Without one, players read the id.",
+              "since": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MultiplayerPlayer",
+      "slug": "multiplayer-player",
+      "kind": "struct",
+      "generic": "",
+      "declaration": "public readonly struct MultiplayerPlayer",
+      "file": "CairnMultiplayerMod/Api/ApiContracts.cs",
+      "since": 1,
+      "memberPages": false,
+      "summary": "Transport-independent player identity exposed to integrations.",
+      "members": [
+        {
+          "name": "MultiplayerPlayer",
+          "slug": "constructor",
+          "kind": "constructor",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public MultiplayerPlayer(int id, string name, bool isLocal, bool isHost)",
+              "params": [
+                {
+                  "name": "id",
+                  "type": "int"
+                },
+                {
+                  "name": "name",
+                  "type": "string"
+                },
+                {
+                  "name": "isLocal",
+                  "type": "bool"
+                },
+                {
+                  "name": "isHost",
+                  "type": "bool"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Id",
+          "slug": "id",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public int Id { get; }",
+              "type": "int",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Name",
+          "slug": "name",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public string Name { get; }",
+              "type": "string",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "IsLocal",
+          "slug": "is-local",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public bool IsLocal { get; }",
+              "type": "bool",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "IsHost",
+          "slug": "is-host",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public bool IsHost { get; }",
+              "type": "bool",
+              "since": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PlayerActivity",
+      "slug": "player-activity",
+      "kind": "enum",
+      "generic": "",
+      "declaration": "public enum PlayerActivity",
+      "file": "CairnMultiplayerMod/Api/ApiContracts.cs",
+      "since": 2,
+      "memberPages": false,
+      "summary": "What a player is doing, as CairnMP last heard it. Values are stable.",
+      "members": [
+        {
+          "name": "Unknown",
+          "slug": "unknown",
+          "kind": "value",
+          "static": true,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "Unknown = 0",
+              "value": "0",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "InMenu",
+          "slug": "in-menu",
+          "kind": "value",
+          "static": true,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "InMenu = 1",
+              "value": "1",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "Loading",
+          "slug": "loading",
+          "kind": "value",
+          "static": true,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "Loading = 2",
+              "value": "2",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "InGame",
+          "slug": "in-game",
+          "kind": "value",
+          "static": true,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "InGame = 3",
+              "value": "3",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "Bivouac",
+          "slug": "bivouac",
+          "kind": "value",
+          "static": true,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "Bivouac = 4",
+              "value": "4",
+              "since": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PlayerPresence",
+      "slug": "player-presence",
+      "kind": "struct",
+      "generic": "",
+      "declaration": "public readonly struct PlayerPresence",
+      "file": "CairnMultiplayerMod/Api/ApiContracts.cs",
+      "since": 2,
+      "memberPages": false,
+      "summary": "Where a player is and what they are doing, as CairnMP last heard it.",
+      "members": [
+        {
+          "name": "PlayerPresence",
+          "slug": "constructor",
+          "kind": "constructor",
+          "static": false,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "public PlayerPresence(\n    int playerId,\n    PlayerActivity activity,\n    string sceneName)",
+              "params": [
+                {
+                  "name": "playerId",
+                  "type": "int"
+                },
+                {
+                  "name": "activity",
+                  "type": "PlayerActivity"
+                },
+                {
+                  "name": "sceneName",
+                  "type": "string"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "PlayerId",
+          "slug": "player-id",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "public int PlayerId { get; }",
+              "type": "int",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "Activity",
+          "slug": "activity",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "public PlayerActivity Activity { get; }",
+              "type": "PlayerActivity",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "SceneName",
+          "slug": "scene-name",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "summary": "The gameplay scene CairnMP reports for this player, such as \"2_Kami\": the last zone their game loaded, which is not always where they stand. Read their pose for that.",
+          "overloads": [
+            {
+              "signature": "public string SceneName { get; }",
+              "type": "string",
+              "summary": "The gameplay scene CairnMP reports for this player, such as \"2_Kami\": the last zone their game loaded, which is not always where they stand. Read their pose for that.",
+              "since": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PlayerPose",
+      "slug": "player-pose",
+      "kind": "struct",
+      "generic": "",
+      "declaration": "public readonly struct PlayerPose",
+      "file": "CairnMultiplayerMod/Api/ApiContracts.cs",
+      "since": 2,
+      "memberPages": false,
+      "summary": "Where a player of the session is, on this player's screen.",
+      "members": [
+        {
+          "name": "PlayerPose",
+          "slug": "constructor",
+          "kind": "constructor",
+          "static": false,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "public PlayerPose(\n    int playerId,\n    Vector3 position,\n    float yawDegrees,\n    bool fromBody)",
+              "params": [
+                {
+                  "name": "playerId",
+                  "type": "int"
+                },
+                {
+                  "name": "position",
+                  "type": "Vector3"
+                },
+                {
+                  "name": "yawDegrees",
+                  "type": "float"
+                },
+                {
+                  "name": "fromBody",
+                  "type": "bool"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "PlayerId",
+          "slug": "player-id",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "public int PlayerId { get; }",
+              "type": "int",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "Position",
+          "slug": "position",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "summary": "The climber's body root, about hip height, in Cairn's world coordinates: the point CairnMP builds each climber's animation from, the same for every player.",
+          "overloads": [
+            {
+              "signature": "public Vector3 Position { get; }",
+              "type": "Vector3",
+              "summary": "The climber's body root, about hip height, in Cairn's world coordinates: the point CairnMP builds each climber's animation from, the same for every player.",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "YawDegrees",
+          "slug": "yaw-degrees",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "summary": "The way the climber faces, around the vertical axis.",
+          "overloads": [
+            {
+              "signature": "public float YawDegrees { get; }",
+              "type": "float",
+              "summary": "The way the climber faces, around the vertical axis.",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "FromBody",
+          "slug": "from-body",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "summary": "True when [`Position`](/docs/reference/player-pose#position) follows the climber's body as this game draws it. False when this game does not show their body, during a load for instance: it is then where their last animation frame put it.",
+          "overloads": [
+            {
+              "signature": "public bool FromBody { get; }",
+              "type": "bool",
+              "summary": "True when [`Position`](/docs/reference/player-pose#position) follows the climber's body as this game draws it. False when this game does not show their body, during a load for instance: it is then where their last animation frame put it.",
+              "since": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LobbyMode",
+      "slug": "lobby-mode",
+      "kind": "enum",
+      "generic": "",
+      "declaration": "public enum LobbyMode",
+      "file": "CairnMultiplayerMod/Api/ApiContracts.cs",
+      "since": 2,
+      "memberPages": false,
+      "summary": "The rules a lobby plays under. [`Other`](/docs/reference/lobby-mode#other) is a mode this API does not name.",
+      "members": [
+        {
+          "name": "Other",
+          "slug": "other",
+          "kind": "value",
+          "static": true,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "Other = 0",
+              "value": "0",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "RopeTeam",
+          "slug": "rope-team",
+          "kind": "value",
+          "static": true,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "RopeTeam = 1",
+              "value": "1",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "FreeSolo",
+          "slug": "free-solo",
+          "kind": "value",
+          "static": true,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "FreeSolo = 2",
+              "value": "2",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "Race",
+          "slug": "race",
+          "kind": "value",
+          "static": true,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "Race = 3",
+              "value": "3",
+              "since": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LobbyWorld",
+      "slug": "lobby-world",
+      "kind": "enum",
+      "generic": "",
+      "declaration": "public enum LobbyWorld",
+      "file": "CairnMultiplayerMod/Api/ApiContracts.cs",
+      "since": 2,
+      "memberPages": false,
+      "summary": "Where a lobby climbs. [`Other`](/docs/reference/lobby-world#other) is a destination this API does not name.",
+      "members": [
+        {
+          "name": "Other",
+          "slug": "other",
+          "kind": "value",
+          "static": true,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "Other = 0",
+              "value": "0",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "Kami",
+          "slug": "kami",
+          "kind": "value",
+          "static": true,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "Kami = 1",
+              "value": "1",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "Lamu",
+          "slug": "lamu",
+          "kind": "value",
+          "static": true,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "Lamu = 2",
+              "value": "2",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "Haken",
+          "slug": "haken",
+          "kind": "value",
+          "static": true,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "Haken = 3",
+              "value": "3",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "Ruka",
+          "slug": "ruka",
+          "kind": "value",
+          "static": true,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "Ruka = 4",
+              "value": "4",
+              "since": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LobbyInfo",
+      "slug": "lobby-info",
+      "kind": "struct",
+      "generic": "",
+      "declaration": "public readonly struct LobbyInfo",
+      "file": "CairnMultiplayerMod/Api/ApiContracts.cs",
+      "since": 2,
+      "memberPages": false,
+      "summary": "The CairnMP lobby the local player is in.",
+      "members": [
+        {
+          "name": "LobbyInfo",
+          "slug": "constructor",
+          "kind": "constructor",
+          "static": false,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "public LobbyInfo(\n    string roomCode,\n    LobbyMode mode,\n    string modeName,\n    LobbyWorld world,\n    int maxPlayers,\n    bool isPublic)",
+              "params": [
+                {
+                  "name": "roomCode",
+                  "type": "string"
+                },
+                {
+                  "name": "mode",
+                  "type": "LobbyMode"
+                },
+                {
+                  "name": "modeName",
+                  "type": "string"
+                },
+                {
+                  "name": "world",
+                  "type": "LobbyWorld"
+                },
+                {
+                  "name": "maxPlayers",
+                  "type": "int"
+                },
+                {
+                  "name": "isPublic",
+                  "type": "bool"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "RoomCode",
+          "slug": "room-code",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "summary": "The code friends type to join. Show it to the local player, and never send it anywhere: anyone holding it can join the lobby.",
+          "overloads": [
+            {
+              "signature": "public string RoomCode { get; }",
+              "type": "string",
+              "summary": "The code friends type to join. Show it to the local player, and never send it anywhere: anyone holding it can join the lobby.",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "Mode",
+          "slug": "mode",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "public LobbyMode Mode { get; }",
+              "type": "LobbyMode",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "ModeName",
+          "slug": "mode-name",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "summary": "The mode's English name, such as \"Free solo\".",
+          "overloads": [
+            {
+              "signature": "public string ModeName { get; }",
+              "type": "string",
+              "summary": "The mode's English name, such as \"Free solo\".",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "World",
+          "slug": "world",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "public LobbyWorld World { get; }",
+              "type": "LobbyWorld",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "MaxPlayers",
+          "slug": "max-players",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "public int MaxPlayers { get; }",
+              "type": "int",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "IsPublic",
+          "slug": "is-public",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "summary": "The lobby is listed in CairnMP's public browser.",
+          "overloads": [
+            {
+              "signature": "public bool IsPublic { get; }",
+              "type": "bool",
+              "summary": "The lobby is listed in CairnMP's public browser.",
+              "since": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SessionContext",
+      "slug": "session-context",
+      "kind": "class",
+      "generic": "",
+      "declaration": "public sealed class SessionContext",
+      "file": "CairnMultiplayerMod/Api/ApiContracts.cs",
+      "since": 2,
+      "memberPages": false,
+      "summary": "CairnMP functions a mod turns off for the local player during an activity of its own, such as a training room. Each one stays on unless a held context turns it off.",
+      "members": [
+        {
+          "name": "RopeLinking",
+          "slug": "rope-linking",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "summary": "The rope control ties the local climber to a teammate and unties them, and its prompt shows. Off, the control and the prompt do nothing. The rope's own safety, which unties a climber who leaves or dies, stays on.",
+          "overloads": [
+            {
+              "signature": "public bool RopeLinking { get; init; } = true;",
+              "type": "bool",
+              "value": "true",
+              "summary": "The rope control ties the local climber to a teammate and unties them, and its prompt shows. Off, the control and the prompt do nothing. The rope's own safety, which unties a climber who leaves or dies, stays on.",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "HeldDeaths",
+          "slug": "held-deaths",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "summary": "A death waits on the death screen while a teammate can still help. Off, the local climber's death plays out at once, as in solo, and the lobby hears they are out.",
+          "overloads": [
+            {
+              "signature": "public bool HeldDeaths { get; init; } = true;",
+              "type": "bool",
+              "value": "true",
+              "summary": "A death waits on the death screen while a teammate can still help. Off, the local climber's death plays out at once, as in solo, and the lobby hears they are out.",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "PitonSync",
+          "slug": "piton-sync",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "summary": "The local climber's pitons reach the lobby, and the other climbers' pitons show here. Off, CairnMP does neither. Pitons still on the wall when it turns back on reach the lobby then.",
+          "overloads": [
+            {
+              "signature": "public bool PitonSync { get; init; } = true;",
+              "type": "bool",
+              "value": "true",
+              "summary": "The local climber's pitons reach the lobby, and the other climbers' pitons show here. Off, CairnMP does neither. Pitons still on the wall when it turns back on reach the lobby then.",
+              "since": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CommandResult",
+      "slug": "command-result",
+      "kind": "struct",
+      "generic": "",
+      "declaration": "public readonly struct CommandResult",
+      "file": "CairnMultiplayerMod/Api/ApiContracts.cs",
+      "since": 1,
+      "memberPages": false,
+      "summary": "Final authoritative outcome of a command request.",
+      "members": [
+        {
+          "name": "CommandResult",
+          "slug": "constructor",
+          "kind": "constructor",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public CommandResult(\n    uint requestId,\n    CommandStatus status,\n    string reason)",
+              "params": [
+                {
+                  "name": "requestId",
+                  "type": "uint"
+                },
+                {
+                  "name": "status",
+                  "type": "CommandStatus"
+                },
+                {
+                  "name": "reason",
+                  "type": "string"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "RequestId",
+          "slug": "request-id",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public uint RequestId { get; }",
+              "type": "uint",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Status",
+          "slug": "status",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public CommandStatus Status { get; }",
+              "type": "CommandStatus",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Reason",
+          "slug": "reason",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public string Reason { get; }",
+              "type": "string",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Committed",
+          "slug": "committed",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public bool Committed { get; }",
+              "type": "bool",
+              "since": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ReplicatedStateChange",
+      "slug": "replicated-state-change",
+      "kind": "struct",
+      "generic": "<T>",
+      "declaration": "public readonly struct ReplicatedStateChange<T>",
+      "file": "CairnMultiplayerMod/Api/ApiContracts.cs",
+      "since": 1,
+      "memberPages": false,
+      "summary": "One authoritative replicated-state update.",
+      "members": [
+        {
+          "name": "ReplicatedStateChange",
+          "slug": "constructor",
+          "kind": "constructor",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public ReplicatedStateChange(\n    int scopePlayerId,\n    ulong revision,\n    bool removed,\n    T value)",
+              "params": [
+                {
+                  "name": "scopePlayerId",
+                  "type": "int"
+                },
+                {
+                  "name": "revision",
+                  "type": "ulong"
+                },
+                {
+                  "name": "removed",
+                  "type": "bool"
+                },
+                {
+                  "name": "value",
+                  "type": "T"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "ScopePlayerId",
+          "slug": "scope-player-id",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "summary": "Zero for global state; otherwise the owning CairnMP player id.",
+          "overloads": [
+            {
+              "signature": "public int ScopePlayerId { get; }",
+              "type": "int",
+              "summary": "Zero for global state; otherwise the owning CairnMP player id.",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Revision",
+          "slug": "revision",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public ulong Revision { get; }",
+              "type": "ulong",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Removed",
+          "slug": "removed",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public bool Removed { get; }",
+              "type": "bool",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "slug": "value",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public T Value { get; }",
+              "type": "T",
+              "since": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MultiplayerEventMessage",
+      "slug": "multiplayer-event-message",
+      "kind": "struct",
+      "generic": "<T>",
+      "declaration": "public readonly struct MultiplayerEventMessage<T>",
+      "file": "CairnMultiplayerMod/Api/ApiContracts.cs",
+      "since": 1,
+      "memberPages": false,
+      "summary": "One transient event committed and emitted by the host.",
+      "members": [
+        {
+          "name": "MultiplayerEventMessage",
+          "slug": "constructor",
+          "kind": "constructor",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public MultiplayerEventMessage(int sourcePlayerId, T payload)",
+              "params": [
+                {
+                  "name": "sourcePlayerId",
+                  "type": "int"
+                },
+                {
+                  "name": "payload",
+                  "type": "T"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "SourcePlayerId",
+          "slug": "source-player-id",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public int SourcePlayerId { get; }",
+              "type": "int",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Payload",
+          "slug": "payload",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public T Payload { get; }",
+              "type": "T",
+              "since": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HostCommandContext",
+      "slug": "host-command-context",
+      "kind": "class",
+      "generic": "<TRequest>",
+      "declaration": "public sealed class HostCommandContext<TRequest>",
+      "file": "CairnMultiplayerMod/Api/AuthoritativeContexts.cs",
+      "since": 1,
+      "memberPages": true,
+      "summary": "Isolated command context. State changes and events are staged until the handler returns; a rejection or exception aborts every managed effect.",
+      "members": [
+        {
+          "name": "Sender",
+          "slug": "sender",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public MultiplayerPlayer Sender { get; }",
+              "type": "MultiplayerPlayer",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Request",
+          "slug": "request",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public TRequest Request { get; }",
+              "type": "TRequest",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Set",
+          "slug": "set",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public void Set<T>(ReplicatedState<T> state, T value)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "state",
+                  "type": "ReplicatedState<T>"
+                },
+                {
+                  "name": "value",
+                  "type": "T"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "SetForPlayer",
+          "slug": "set-for-player",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public void SetForPlayer<T>(\n    ReplicatedState<T> state,\n    int playerId,\n    T value)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "state",
+                  "type": "ReplicatedState<T>"
+                },
+                {
+                  "name": "playerId",
+                  "type": "int"
+                },
+                {
+                  "name": "value",
+                  "type": "T"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Remove",
+          "slug": "remove",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public void Remove<T>(ReplicatedState<T> state)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "state",
+                  "type": "ReplicatedState<T>"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "RemoveForPlayer",
+          "slug": "remove-for-player",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public void RemoveForPlayer<T>(ReplicatedState<T> state, int playerId)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "state",
+                  "type": "ReplicatedState<T>"
+                },
+                {
+                  "name": "playerId",
+                  "type": "int"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Broadcast",
+          "slug": "broadcast",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public void Broadcast<T>(\n    MultiplayerEvent<T> multiplayerEvent,\n    T payload)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "multiplayerEvent",
+                  "type": "MultiplayerEvent<T>"
+                },
+                {
+                  "name": "payload",
+                  "type": "T"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "SendTo",
+          "slug": "send-to",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "Sends the event to one player only; the host receives it when it is that player.",
+          "overloads": [
+            {
+              "signature": "public void SendTo<T>(\n    MultiplayerEvent<T> multiplayerEvent,\n    int playerId,\n    T payload)",
+              "type": "void",
+              "summary": "Sends the event to one player only; the host receives it when it is that player.",
+              "params": [
+                {
+                  "name": "multiplayerEvent",
+                  "type": "MultiplayerEvent<T>"
+                },
+                {
+                  "name": "playerId",
+                  "type": "int"
+                },
+                {
+                  "name": "payload",
+                  "type": "T"
+                }
+              ],
+              "since": 2
+            },
+            {
+              "signature": "public void SendTo<T>(\n    MultiplayerEvent<T> multiplayerEvent,\n    IEnumerable<int> playerIds,\n    T payload)",
+              "type": "void",
+              "summary": "Sends the event to these players only. A player not in the session is skipped.",
+              "params": [
+                {
+                  "name": "multiplayerEvent",
+                  "type": "MultiplayerEvent<T>"
+                },
+                {
+                  "name": "playerIds",
+                  "type": "IEnumerable<int>"
+                },
+                {
+                  "name": "payload",
+                  "type": "T"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "Reject",
+          "slug": "reject",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public void Reject(string reason)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "reason",
+                  "type": "string"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "AfterCommit",
+          "slug": "after-commit",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "summary": "Schedules a non-transactional game-side effect after managed state has committed. CairnMP isolates failures, but cannot roll back arbitrary Unity/CairnAPI mutations.",
+          "overloads": [
+            {
+              "signature": "public void AfterCommit(Action effect)",
+              "type": "void",
+              "summary": "Schedules a non-transactional game-side effect after managed state has committed. CairnMP isolates failures, but cannot roll back arbitrary Unity/CairnAPI mutations.",
+              "params": [
+                {
+                  "name": "effect",
+                  "type": "Action"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AuthoritativeContext",
+      "slug": "authoritative-context",
+      "kind": "class",
+      "generic": "",
+      "declaration": "public sealed class AuthoritativeContext",
+      "file": "CairnMultiplayerMod/Api/AuthoritativeContexts.cs",
+      "since": 1,
+      "memberPages": true,
+      "summary": "Transaction builder for state changes initiated directly by the host.",
+      "members": [
+        {
+          "name": "Set",
+          "slug": "set",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public void Set<T>(ReplicatedState<T> state, T value)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "state",
+                  "type": "ReplicatedState<T>"
+                },
+                {
+                  "name": "value",
+                  "type": "T"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "SetForPlayer",
+          "slug": "set-for-player",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public void SetForPlayer<T>(\n    ReplicatedState<T> state,\n    int playerId,\n    T value)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "state",
+                  "type": "ReplicatedState<T>"
+                },
+                {
+                  "name": "playerId",
+                  "type": "int"
+                },
+                {
+                  "name": "value",
+                  "type": "T"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Remove",
+          "slug": "remove",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public void Remove<T>(ReplicatedState<T> state)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "state",
+                  "type": "ReplicatedState<T>"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "RemoveForPlayer",
+          "slug": "remove-for-player",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public void RemoveForPlayer<T>(ReplicatedState<T> state, int playerId)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "state",
+                  "type": "ReplicatedState<T>"
+                },
+                {
+                  "name": "playerId",
+                  "type": "int"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Broadcast",
+          "slug": "broadcast",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public void Broadcast<T>(\n    MultiplayerEvent<T> multiplayerEvent,\n    T payload)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "multiplayerEvent",
+                  "type": "MultiplayerEvent<T>"
+                },
+                {
+                  "name": "payload",
+                  "type": "T"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "SendTo",
+          "slug": "send-to",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "public void SendTo<T>(\n    MultiplayerEvent<T> multiplayerEvent,\n    int playerId,\n    T payload)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "multiplayerEvent",
+                  "type": "MultiplayerEvent<T>"
+                },
+                {
+                  "name": "playerId",
+                  "type": "int"
+                },
+                {
+                  "name": "payload",
+                  "type": "T"
+                }
+              ],
+              "since": 2
+            },
+            {
+              "signature": "public void SendTo<T>(\n    MultiplayerEvent<T> multiplayerEvent,\n    IEnumerable<int> playerIds,\n    T payload)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "multiplayerEvent",
+                  "type": "MultiplayerEvent<T>"
+                },
+                {
+                  "name": "playerIds",
+                  "type": "IEnumerable<int>"
+                },
+                {
+                  "name": "payload",
+                  "type": "T"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "Reject",
+          "slug": "reject",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public void Reject(string reason)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "reason",
+                  "type": "string"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "AfterCommit",
+          "slug": "after-commit",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public void AfterCommit(Action effect)",
+              "type": "void",
+              "params": [
+                {
+                  "name": "effect",
+                  "type": "Action"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MultiplayerApi",
+      "slug": "multiplayer-api",
+      "kind": "class",
+      "generic": "",
+      "declaration": "public static class MultiplayerApi",
+      "file": "CairnMultiplayerMod/Api/MultiplayerApi.cs",
+      "since": 1,
+      "memberPages": true,
+      "summary": "Managed, host-authoritative integration surface exposed by CairnMP.",
+      "members": [
+        {
+          "name": "Version",
+          "slug": "version",
+          "kind": "constant",
+          "static": true,
+          "since": 1,
+          "summary": "Version of this public C# contract, independent from the network protocol.",
+          "overloads": [
+            {
+              "signature": "public const int Version = 2;",
+              "type": "int",
+              "value": "2",
+              "summary": "Version of this public C# contract, independent from the network protocol.",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "InstalledVersion",
+          "slug": "installed-version",
+          "kind": "property",
+          "static": true,
+          "since": 2,
+          "summary": "The [`Version`](/docs/reference/multiplayer-api/version) of the CairnMP installed with the game. `Version` is a constant, so a mod sees the value it was compiled against: read this one at run time.",
+          "overloads": [
+            {
+              "signature": "public static int InstalledVersion { get; }",
+              "type": "int",
+              "summary": "The [`Version`](/docs/reference/multiplayer-api/version) of the CairnMP installed with the game. `Version` is a constant, so a mod sees the value it was compiled against: read this one at run time.",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "IsConnected",
+          "slug": "is-connected",
+          "kind": "property",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public static bool IsConnected { get; }",
+              "type": "bool",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "IsSessionReady",
+          "slug": "is-session-ready",
+          "kind": "property",
+          "static": true,
+          "since": 2,
+          "summary": "The host has admitted the local player: commands now reach it. Becomes true just before [`SessionReady`](/docs/reference/multiplayer-api/session-ready) and false when the session ends.",
+          "overloads": [
+            {
+              "signature": "public static bool IsSessionReady { get; }",
+              "type": "bool",
+              "summary": "The host has admitted the local player: commands now reach it. Becomes true just before [`SessionReady`](/docs/reference/multiplayer-api/session-ready) and false when the session ends.",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "IsHost",
+          "slug": "is-host",
+          "kind": "property",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public static bool IsHost { get; }",
+              "type": "bool",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "LocalPlayer",
+          "slug": "local-player",
+          "kind": "property",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public static MultiplayerPlayer LocalPlayer { get; }",
+              "type": "MultiplayerPlayer",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Players",
+          "slug": "players",
+          "kind": "property",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public static IReadOnlyList<MultiplayerPlayer> Players { get; }",
+              "type": "IReadOnlyList<MultiplayerPlayer>",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "TryGetPlayer",
+          "slug": "try-get-player",
+          "kind": "method",
+          "static": true,
+          "since": 2,
+          "summary": "Finds a player of the current session by CairnMP player id.",
+          "overloads": [
+            {
+              "signature": "public static bool TryGetPlayer(\n    int playerId,\n    out MultiplayerPlayer player)",
+              "type": "bool",
+              "summary": "Finds a player of the current session by CairnMP player id.",
+              "params": [
+                {
+                  "name": "playerId",
+                  "type": "int"
+                },
+                {
+                  "name": "player",
+                  "type": "MultiplayerPlayer",
+                  "modifier": "out"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "TryGetPresence",
+          "slug": "try-get-presence",
+          "kind": "method",
+          "static": true,
+          "since": 2,
+          "summary": "Reads where a player of the current session is and what they are doing.",
+          "overloads": [
+            {
+              "signature": "public static bool TryGetPresence(\n    int playerId,\n    out PlayerPresence presence)",
+              "type": "bool",
+              "summary": "Reads where a player of the current session is and what they are doing.",
+              "params": [
+                {
+                  "name": "playerId",
+                  "type": "int"
+                },
+                {
+                  "name": "presence",
+                  "type": "PlayerPresence",
+                  "modifier": "out"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "TryGetPlayerPose",
+          "slug": "try-get-player-pose",
+          "kind": "method",
+          "static": true,
+          "since": 2,
+          "summary": "Reads where a player of the session is, with the way they face. A player has a pose while they are in game. Call it on the game thread: elsewhere it returns false.",
+          "overloads": [
+            {
+              "signature": "public static bool TryGetPlayerPose(int playerId, out PlayerPose pose)",
+              "type": "bool",
+              "summary": "Reads where a player of the session is, with the way they face. A player has a pose while they are in game. Call it on the game thread: elsewhere it returns false.",
+              "params": [
+                {
+                  "name": "playerId",
+                  "type": "int"
+                },
+                {
+                  "name": "pose",
+                  "type": "PlayerPose",
+                  "modifier": "out"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "TryGetLobby",
+          "slug": "try-get-lobby",
+          "kind": "method",
+          "static": true,
+          "since": 2,
+          "summary": "Reads the CairnMP lobby the local player is in, while connected.",
+          "overloads": [
+            {
+              "signature": "public static bool TryGetLobby(out LobbyInfo lobby)",
+              "type": "bool",
+              "summary": "Reads the CairnMP lobby the local player is in, while connected.",
+              "params": [
+                {
+                  "name": "lobby",
+                  "type": "LobbyInfo",
+                  "modifier": "out"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "IsLobbyPanelOpen",
+          "slug": "is-lobby-panel-open",
+          "kind": "property",
+          "static": true,
+          "since": 2,
+          "summary": "CairnMP's lobby panel is on screen. While it is, leave input to it.",
+          "overloads": [
+            {
+              "signature": "public static bool IsLobbyPanelOpen { get; }",
+              "type": "bool",
+              "summary": "CairnMP's lobby panel is on screen. While it is, leave input to it.",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "TryOpenLobbyPanel",
+          "slug": "try-open-lobby-panel",
+          "kind": "method",
+          "static": true,
+          "since": 2,
+          "summary": "Opens CairnMP's lobby panel, where players host, join and browse lobbies. It opens from the main menu only, as with CairnMP's own shortcut: elsewhere this returns false.",
+          "overloads": [
+            {
+              "signature": "public static bool TryOpenLobbyPanel()",
+              "type": "bool",
+              "summary": "Opens CairnMP's lobby panel, where players host, join and browse lobbies. It opens from the main menu only, as with CairnMP's own shortcut: elsewhere this returns false.",
+              "params": [],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "SessionReady",
+          "slug": "session-ready",
+          "kind": "event",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public static event Action SessionReady;",
+              "type": "Action",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "SessionEnded",
+          "slug": "session-ended",
+          "kind": "event",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public static event Action SessionEnded;",
+              "type": "Action",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "PlayerJoined",
+          "slug": "player-joined",
+          "kind": "event",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public static event Action<MultiplayerPlayer> PlayerJoined;",
+              "type": "Action<MultiplayerPlayer>",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "PlayerLeft",
+          "slug": "player-left",
+          "kind": "event",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public static event Action<MultiplayerPlayer> PlayerLeft;",
+              "type": "Action<MultiplayerPlayer>",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "PlayerPresenceChanged",
+          "slug": "player-presence-changed",
+          "kind": "event",
+          "static": true,
+          "since": 2,
+          "summary": "A player's activity or scene changed, the local player's included.",
+          "overloads": [
+            {
+              "signature": "public static event Action<PlayerPresence> PlayerPresenceChanged;",
+              "type": "Action<PlayerPresence>",
+              "summary": "A player's activity or scene changed, the local player's included.",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "ExtensionDisabled",
+          "slug": "extension-disabled",
+          "kind": "event",
+          "static": true,
+          "since": 1,
+          "summary": "Raised when the host isolates a repeatedly failing extension for this session.",
+          "overloads": [
+            {
+              "signature": "public static event Action<string, string> ExtensionDisabled;",
+              "type": "Action<string, string>",
+              "summary": "Raised when the host isolates a repeatedly failing extension for this session.",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "RegisterExtension",
+          "slug": "register-extension",
+          "kind": "method",
+          "static": true,
+          "since": 1,
+          "summary": "Registers one integration. Registration ids are lowercase and globally unique.",
+          "overloads": [
+            {
+              "signature": "public static MultiplayerExtension RegisterExtension(\n    ExtensionRegistration registration)",
+              "type": "MultiplayerExtension",
+              "summary": "Registers one integration. Registration ids are lowercase and globally unique.",
+              "params": [
+                {
+                  "name": "registration",
+                  "type": "ExtensionRegistration"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MultiplayerEvent",
+      "slug": "multiplayer-event",
+      "kind": "class",
+      "generic": "<T>",
+      "declaration": "public sealed class MultiplayerEvent<T>",
+      "file": "CairnMultiplayerMod/Api/MultiplayerEvent.cs",
+      "since": 1,
+      "memberPages": false,
+      "summary": "A transient host-committed event.",
+      "members": [
+        {
+          "name": "Received",
+          "slug": "received",
+          "kind": "event",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public event Action<MultiplayerEventMessage<T>> Received;",
+              "type": "Action<MultiplayerEventMessage<T>>",
+              "since": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MultiplayerExtension",
+      "slug": "multiplayer-extension",
+      "kind": "class",
+      "generic": "",
+      "declaration": "public sealed class MultiplayerExtension",
+      "file": "CairnMultiplayerMod/Api/MultiplayerExtension.cs",
+      "since": 1,
+      "memberPages": true,
+      "summary": "Registered third-party integration and factory for its managed contracts.",
+      "members": [
+        {
+          "name": "Id",
+          "slug": "id",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public string Id { get; }",
+              "type": "string",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Version",
+          "slug": "version",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public Version Version { get; }",
+              "type": "Version",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "RegisterCommand",
+          "slug": "register-command",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public MultiplayerCommand<TRequest> RegisterCommand<TRequest>(\n    string commandId,\n    Action<HostCommandContext<TRequest>> handler,\n    PayloadCodec<TRequest> codec = null)",
+              "type": "MultiplayerCommand<TRequest>",
+              "params": [
+                {
+                  "name": "commandId",
+                  "type": "string"
+                },
+                {
+                  "name": "handler",
+                  "type": "Action<HostCommandContext<TRequest>>"
+                },
+                {
+                  "name": "codec",
+                  "type": "PayloadCodec<TRequest>",
+                  "default": "null"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "RegisterState",
+          "slug": "register-state",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public ReplicatedState<T> RegisterState<T>(\n    string stateId,\n    PayloadCodec<T> codec = null)",
+              "type": "ReplicatedState<T>",
+              "params": [
+                {
+                  "name": "stateId",
+                  "type": "string"
+                },
+                {
+                  "name": "codec",
+                  "type": "PayloadCodec<T>",
+                  "default": "null"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "RegisterOwnedState",
+          "slug": "register-owned-state",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "Registers a value each player sets for themselves with [`OwnedState.SetMine`](/docs/reference/owned-state/set-mine). On the host, `validate` sees each write before it is stored: return null to accept it, or the reason to refuse it. The state id shares the namespace of [`RegisterState`](/docs/reference/multiplayer-extension/register-state).",
+          "overloads": [
+            {
+              "signature": "public OwnedState<T> RegisterOwnedState<T>(\n    string stateId,\n    Func<MultiplayerPlayer, T, string> validate = null,\n    PayloadCodec<T> codec = null)",
+              "type": "OwnedState<T>",
+              "summary": "Registers a value each player sets for themselves with [`OwnedState.SetMine`](/docs/reference/owned-state/set-mine). On the host, `validate` sees each write before it is stored: return null to accept it, or the reason to refuse it. The state id shares the namespace of [`RegisterState`](/docs/reference/multiplayer-extension/register-state).",
+              "params": [
+                {
+                  "name": "stateId",
+                  "type": "string"
+                },
+                {
+                  "name": "validate",
+                  "type": "Func<MultiplayerPlayer, T, string>",
+                  "default": "null"
+                },
+                {
+                  "name": "codec",
+                  "type": "PayloadCodec<T>",
+                  "default": "null"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "RegisterEvent",
+          "slug": "register-event",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public MultiplayerEvent<T> RegisterEvent<T>(\n    string eventId,\n    PayloadCodec<T> codec = null)",
+              "type": "MultiplayerEvent<T>",
+              "params": [
+                {
+                  "name": "eventId",
+                  "type": "string"
+                },
+                {
+                  "name": "codec",
+                  "type": "PayloadCodec<T>",
+                  "default": "null"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "RegisterStream",
+          "slug": "register-stream",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "public MultiplayerStream<T> RegisterStream<T>(\n    string streamId,\n    PayloadCodec<T> codec = null)",
+              "type": "MultiplayerStream<T>",
+              "params": [
+                {
+                  "name": "streamId",
+                  "type": "string"
+                },
+                {
+                  "name": "codec",
+                  "type": "PayloadCodec<T>",
+                  "default": "null"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "IsEnabledForPlayer",
+          "slug": "is-enabled-for-player",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public bool IsEnabledForPlayer(int playerId)",
+              "type": "bool",
+              "params": [
+                {
+                  "name": "playerId",
+                  "type": "int"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Commit",
+          "slug": "commit",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "summary": "Runs a host-originated atomic update without manufacturing a client command.",
+          "overloads": [
+            {
+              "signature": "public CommandResult Commit(Action<AuthoritativeContext> buildEffects)",
+              "type": "CommandResult",
+              "summary": "Runs a host-originated atomic update without manufacturing a client command.",
+              "params": [
+                {
+                  "name": "buildEffects",
+                  "type": "Action<AuthoritativeContext>"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "AddChatLine",
+          "slug": "add-chat-line",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "Adds a line to the local player's chat, as CairnMP's own notices are. Line breaks become spaces, and the line stops at 200 characters. Game thread only.",
+          "overloads": [
+            {
+              "signature": "public void AddChatLine(string text)",
+              "type": "void",
+              "summary": "Adds a line to the local player's chat, as CairnMP's own notices are. Line breaks become spaces, and the line stops at 200 characters. Game thread only.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "RegisterChatCommand",
+          "slug": "register-chat-command",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "Adds \"/name\" to the local player's chat. /help lists it with its usage and description, and Tab completes each <player> the usage names. `run` receives the text after the name, on the game thread. A name CairnMP or another mod has is refused. Dispose the result to remove the command. Game thread only.",
+          "overloads": [
+            {
+              "signature": "public IDisposable RegisterChatCommand(\n    string name,\n    string usage,\n    string description,\n    Action<string> run)",
+              "type": "IDisposable",
+              "summary": "Adds \"/name\" to the local player's chat. /help lists it with its usage and description, and Tab completes each <player> the usage names. `run` receives the text after the name, on the game thread. A name CairnMP or another mod has is refused. Dispose the result to remove the command. Game thread only.",
+              "params": [
+                {
+                  "name": "name",
+                  "type": "string"
+                },
+                {
+                  "name": "usage",
+                  "type": "string"
+                },
+                {
+                  "name": "description",
+                  "type": "string"
+                },
+                {
+                  "name": "run",
+                  "type": "Action<string>"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "ShowMessage",
+          "slug": "show-message",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "Shows a line at the top left of the local player's screen for `seconds`. Showing the same id again replaces it. At most 120 characters. Game thread only.",
+          "overloads": [
+            {
+              "signature": "public void ShowMessage(string messageId, string text, float seconds)",
+              "type": "void",
+              "summary": "Shows a line at the top left of the local player's screen for `seconds`. Showing the same id again replaces it. At most 120 characters. Game thread only.",
+              "params": [
+                {
+                  "name": "messageId",
+                  "type": "string"
+                },
+                {
+                  "name": "text",
+                  "type": "string"
+                },
+                {
+                  "name": "seconds",
+                  "type": "float"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "HideMessage",
+          "slug": "hide-message",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "Hides a line [`ShowMessage`](/docs/reference/multiplayer-extension/show-message) put up. Game thread only.",
+          "overloads": [
+            {
+              "signature": "public void HideMessage(string messageId)",
+              "type": "void",
+              "summary": "Hides a line [`ShowMessage`](/docs/reference/multiplayer-extension/show-message) put up. Game thread only.",
+              "params": [
+                {
+                  "name": "messageId",
+                  "type": "string"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "TeleportPlayer",
+          "slug": "teleport-player",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "On the host: moves a player who is in game, the host included, as /bring does. Their game still refuses while they climb, fall or rest in a bivouac, and tells them. True when the host's climber moved, or the request left for another player. Game thread only.",
+          "overloads": [
+            {
+              "signature": "public bool TeleportPlayer(\n    int playerId,\n    Vector3 position,\n    float yawDegrees)",
+              "type": "bool",
+              "summary": "On the host: moves a player who is in game, the host included, as /bring does. Their game still refuses while they climb, fall or rest in a bivouac, and tells them. True when the host's climber moved, or the request left for another player. Game thread only.",
+              "params": [
+                {
+                  "name": "playerId",
+                  "type": "int"
+                },
+                {
+                  "name": "position",
+                  "type": "Vector3"
+                },
+                {
+                  "name": "yawDegrees",
+                  "type": "float"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "RequestContext",
+          "slug": "request-context",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "Turns CairnMP functions off for the local player while your mod runs an activity of its own, until you dispose the result. With several contexts held, by any mods, a function is off as soon as one of them turns it off. Request and dispose it on the game thread.",
+          "overloads": [
+            {
+              "signature": "public IDisposable RequestContext(SessionContext context)",
+              "type": "IDisposable",
+              "summary": "Turns CairnMP functions off for the local player while your mod runs an activity of its own, until you dispose the result. With several contexts held, by any mods, a function is off as soon as one of them turns it off. Request and dispose it on the game thread.",
+              "params": [
+                {
+                  "name": "context",
+                  "type": "SessionContext"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MultiplayerCommand",
+      "slug": "multiplayer-command",
+      "kind": "class",
+      "generic": "<TRequest>",
+      "declaration": "public sealed class MultiplayerCommand<TRequest>",
+      "file": "CairnMultiplayerMod/Api/MultiplayerExtension.cs",
+      "since": 1,
+      "memberPages": true,
+      "summary": "A typed client-to-host command.",
+      "members": [
+        {
+          "name": "Send",
+          "slug": "send",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "Sends the command and calls `onResult` with the host's answer on the game thread, where touching Cairn and Unity is safe. On the host it is called before `Send` returns. Never throws.",
+          "overloads": [
+            {
+              "signature": "public void Send(TRequest request, Action<CommandResult> onResult)",
+              "type": "void",
+              "summary": "Sends the command and calls `onResult` with the host's answer on the game thread, where touching Cairn and Unity is safe. On the host it is called before `Send` returns. Never throws.",
+              "params": [
+                {
+                  "name": "request",
+                  "type": "TRequest"
+                },
+                {
+                  "name": "onResult",
+                  "type": "Action<CommandResult>"
+                }
+              ],
+              "since": 2
+            },
+            {
+              "signature": "public void Send(TRequest request)",
+              "type": "void",
+              "summary": "Sends the command without waiting for the answer. A refusal is logged.",
+              "params": [
+                {
+                  "name": "request",
+                  "type": "TRequest"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "SendAsync",
+          "slug": "send-async",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "summary": "Sends the command and returns the host's answer as a task. Code after an `await` may resume off the game thread: prefer [`Send`](/docs/reference/multiplayer-command/send) when the answer touches the game.",
+          "overloads": [
+            {
+              "signature": "public Task<CommandResult> SendAsync(\n    TRequest request,\n    CancellationToken cancellationToken = default)",
+              "type": "Task<CommandResult>",
+              "summary": "Sends the command and returns the host's answer as a task. Code after an `await` may resume off the game thread: prefer [`Send`](/docs/reference/multiplayer-command/send) when the answer touches the game.",
+              "params": [
+                {
+                  "name": "request",
+                  "type": "TRequest"
+                },
+                {
+                  "name": "cancellationToken",
+                  "type": "CancellationToken",
+                  "default": "default"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MultiplayerStream",
+      "slug": "multiplayer-stream",
+      "kind": "class",
+      "generic": "<T>",
+      "declaration": "public sealed class MultiplayerStream<T>",
+      "file": "CairnMultiplayerMod/Api/MultiplayerStream.cs",
+      "since": 2,
+      "memberPages": true,
+      "summary": "Real-time data any player may send many times a second, such as a position. The host relays it to every other player with the extension. Nothing is guaranteed: a payload can be lost or arrive out of order, and a player joining later never sees earlier ones.",
+      "members": [
+        {
+          "name": "Received",
+          "slug": "received",
+          "kind": "event",
+          "static": false,
+          "since": 2,
+          "summary": "Raised on the game thread for each payload another player sent. Never for your own.",
+          "overloads": [
+            {
+              "signature": "public event Action<MultiplayerEventMessage<T>> Received;",
+              "type": "Action<MultiplayerEventMessage<T>>",
+              "summary": "Raised on the game thread for each payload another player sent. Never for your own.",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "Send",
+          "slug": "send",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "Sends the value to the other players. Returns false, without throwing, outside a ready session, when the extension is off for this player, or when the serialized value is larger than 900 bytes.",
+          "overloads": [
+            {
+              "signature": "public bool Send(T value)",
+              "type": "bool",
+              "summary": "Sends the value to the other players. Returns false, without throwing, outside a ready session, when the extension is off for this player, or when the serialized value is larger than 900 bytes.",
+              "params": [
+                {
+                  "name": "value",
+                  "type": "T"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OwnedState",
+      "slug": "owned-state",
+      "kind": "class",
+      "generic": "<T>",
+      "declaration": "public sealed class OwnedState<T>",
+      "file": "CairnMultiplayerMod/Api/OwnedState.cs",
+      "since": 2,
+      "memberPages": true,
+      "summary": "A value each player sets for themselves, such as a status or a loadout. The host checks every write and stores it under the sender's id only, so no player can write another's. Late joiners receive every value, and a player's value is removed when they leave.",
+      "members": [
+        {
+          "name": "Changed",
+          "slug": "changed",
+          "kind": "event",
+          "static": false,
+          "since": 2,
+          "summary": "A player's value changed. `ScopePlayerId` is that player.",
+          "overloads": [
+            {
+              "signature": "public event Action<ReplicatedStateChange<T>> Changed;",
+              "type": "Action<ReplicatedStateChange<T>>",
+              "summary": "A player's value changed. `ScopePlayerId` is that player.",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "PlayerValues",
+          "slug": "player-values",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "summary": "Every player's value, keyed by CairnMP player id.",
+          "overloads": [
+            {
+              "signature": "public IReadOnlyDictionary<int, T> PlayerValues { get; }",
+              "type": "IReadOnlyDictionary<int, T>",
+              "summary": "Every player's value, keyed by CairnMP player id.",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "TryGetForPlayer",
+          "slug": "try-get-for-player",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "overloads": [
+            {
+              "signature": "public bool TryGetForPlayer(int playerId, out T value)",
+              "type": "bool",
+              "params": [
+                {
+                  "name": "playerId",
+                  "type": "int"
+                },
+                {
+                  "name": "value",
+                  "type": "T",
+                  "modifier": "out"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "GetForPlayer",
+          "slug": "get-for-player",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "The player's value, or `fallback` when they have not set one.",
+          "overloads": [
+            {
+              "signature": "public T GetForPlayer(int playerId, T fallback = default)",
+              "type": "T",
+              "summary": "The player's value, or `fallback` when they have not set one.",
+              "params": [
+                {
+                  "name": "playerId",
+                  "type": "int"
+                },
+                {
+                  "name": "fallback",
+                  "type": "T",
+                  "default": "default"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "SetMine",
+          "slug": "set-mine",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "Asks the host to store `value` as the local player's value. `onResult` receives the host's answer on the game thread; without it, a refusal is logged. Never throws.",
+          "overloads": [
+            {
+              "signature": "public void SetMine(T value, Action<CommandResult> onResult = null)",
+              "type": "void",
+              "summary": "Asks the host to store `value` as the local player's value. `onResult` receives the host's answer on the game thread; without it, a refusal is logged. Never throws.",
+              "params": [
+                {
+                  "name": "value",
+                  "type": "T"
+                },
+                {
+                  "name": "onResult",
+                  "type": "Action<CommandResult>",
+                  "default": "null"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "RemoveMine",
+          "slug": "remove-mine",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "Asks the host to clear the local player's value. Never throws.",
+          "overloads": [
+            {
+              "signature": "public void RemoveMine(Action<CommandResult> onResult = null)",
+              "type": "void",
+              "summary": "Asks the host to clear the local player's value. Never throws.",
+              "params": [
+                {
+                  "name": "onResult",
+                  "type": "Action<CommandResult>",
+                  "default": "null"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PayloadCodec",
+      "slug": "payload-codec",
+      "kind": "class",
+      "generic": "<T>",
+      "declaration": "public sealed class PayloadCodec<T>",
+      "file": "CairnMultiplayerMod/Api/PayloadCodec.cs",
+      "since": 1,
+      "memberPages": false,
+      "summary": "Serialization contract for an extension payload. JSON is provided by default; integrations may supply a compact or specially versioned codec without exposing network packet details.",
+      "members": [
+        {
+          "name": "PayloadCodec",
+          "slug": "constructor",
+          "kind": "constructor",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public PayloadCodec(\n    Func<T, byte[]> serialize,\n    Func<byte[], T> deserialize)",
+              "params": [
+                {
+                  "name": "serialize",
+                  "type": "Func<T, byte[]>"
+                },
+                {
+                  "name": "deserialize",
+                  "type": "Func<byte[], T>"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Serialize",
+          "slug": "serialize",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public Func<T, byte[]> Serialize { get; }",
+              "type": "Func<T, byte[]>",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Deserialize",
+          "slug": "deserialize",
+          "kind": "property",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public Func<byte[], T> Deserialize { get; }",
+              "type": "Func<byte[], T>",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Json",
+          "slug": "json",
+          "kind": "property",
+          "static": true,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public static PayloadCodec<T> Json { get; }",
+              "type": "PayloadCodec<T>",
+              "since": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ReplicatedState",
+      "slug": "replicated-state",
+      "kind": "class",
+      "generic": "<T>",
+      "declaration": "public sealed class ReplicatedState<T>",
+      "file": "CairnMultiplayerMod/Api/ReplicatedState.cs",
+      "since": 1,
+      "memberPages": true,
+      "summary": "A host-owned value automatically replayed to late joiners.",
+      "members": [
+        {
+          "name": "Changed",
+          "slug": "changed",
+          "kind": "event",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public event Action<ReplicatedStateChange<T>> Changed;",
+              "type": "Action<ReplicatedStateChange<T>>",
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "PlayerValues",
+          "slug": "player-values",
+          "kind": "property",
+          "static": false,
+          "since": 2,
+          "summary": "Every player-scoped value, keyed by CairnMP player id. The global value is not in it.",
+          "overloads": [
+            {
+              "signature": "public IReadOnlyDictionary<int, T> PlayerValues { get; }",
+              "type": "IReadOnlyDictionary<int, T>",
+              "summary": "Every player-scoped value, keyed by CairnMP player id. The global value is not in it.",
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "TryGet",
+          "slug": "try-get",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public bool TryGet(out T value)",
+              "type": "bool",
+              "params": [
+                {
+                  "name": "value",
+                  "type": "T",
+                  "modifier": "out"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "TryGetForPlayer",
+          "slug": "try-get-for-player",
+          "kind": "method",
+          "static": false,
+          "since": 1,
+          "overloads": [
+            {
+              "signature": "public bool TryGetForPlayer(int playerId, out T value)",
+              "type": "bool",
+              "params": [
+                {
+                  "name": "playerId",
+                  "type": "int"
+                },
+                {
+                  "name": "value",
+                  "type": "T",
+                  "modifier": "out"
+                }
+              ],
+              "since": 1
+            }
+          ]
+        },
+        {
+          "name": "Get",
+          "slug": "get",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "The global value, or `fallback` when the host has not set one.",
+          "overloads": [
+            {
+              "signature": "public T Get(T fallback = default)",
+              "type": "T",
+              "summary": "The global value, or `fallback` when the host has not set one.",
+              "params": [
+                {
+                  "name": "fallback",
+                  "type": "T",
+                  "default": "default"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        },
+        {
+          "name": "GetForPlayer",
+          "slug": "get-for-player",
+          "kind": "method",
+          "static": false,
+          "since": 2,
+          "summary": "The player's value, or `fallback` when the host has not set one.",
+          "overloads": [
+            {
+              "signature": "public T GetForPlayer(int playerId, T fallback = default)",
+              "type": "T",
+              "summary": "The player's value, or `fallback` when the host has not set one.",
+              "params": [
+                {
+                  "name": "playerId",
+                  "type": "int"
+                },
+                {
+                  "name": "fallback",
+                  "type": "T",
+                  "default": "default"
+                }
+              ],
+              "since": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

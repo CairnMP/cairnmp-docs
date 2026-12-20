@@ -1,0 +1,21 @@
+---
+title: Reject
+api: HostCommandContext.Reject
+runs: host
+---
+
+## Example
+
+```csharp
+if (context.Request is < 1 or > 10)
+{
+    context.Reject("Add 1 to 10 points.");
+    return;
+}
+```
+
+## Notes
+
+The sender receives a `Rejected` result with this reason. Reject bad input
+instead of throwing: a rejection does not count toward the
+[circuit breaker](/docs/modding/transactions#the-circuit-breaker).

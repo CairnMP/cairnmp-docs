@@ -1,0 +1,21 @@
+---
+title: LobbyMode
+api: LobbyMode
+members:
+  RopeTeam: "Rope team."
+  FreeSolo: "Free solo."
+  Race: "Race."
+---
+
+See [game modes](/docs/players/game-modes).
+
+## Example
+
+```csharp
+if (MultiplayerApi.TryGetLobby(out var lobby)
+    && lobby.Mode != LobbyMode.Race)
+{
+    extension.AddChatLine("The time trial only runs in Race lobbies.");
+    return;
+}
+```

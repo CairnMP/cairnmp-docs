@@ -1,0 +1,69 @@
+---
+title: Register an extension
+description: Give your mod an identity and a version range, so CairnMP can check every player has a compatible copy.
+---
+
+Register once, during your mod's initialization, before the player hosts or
+joins a lobby:
+
+```csharp
+using CairnMultiplayer.Api;
+
+var extension = MultiplayerApi.RegisterExtension(
+    new ExtensionRegistration(
+        "com.example.shared-goals", new Version(1, 2, 0))
+    {
+        DisplayName = "Shared Goals",
+        Requirement = ExtensionRequirement.Optional,
+        MinimumPeerVersion = new Version(1, 0, 0),
+        MaximumPeerVersion = new Version(1, 9, 99),
+    });
+```
+
+`RegisterExtension` throws when:
+
+- the ID is not 3 to 64 lowercase ASCII characters, starting with a letter or a
+  digit and using only letters, digits, `.`, `-` and `_`;
+- the ID is `cairnmp`, or starts with `cairnmp` and a separator (`cairnmp.core`,
+  `cairnmp-chat`): those are reserved for CairnMP itself;
+- `Version` is missing, or `MinimumPeerVersion` is greater than
+  `MaximumPeerVersion`;
+- `DisplayName` is longer than 64 characters;
+- the player is already in a lobby;
+- the same ID is already registered, by your mod or another one.
+
+Use a reverse-domain ID you own, such as `com.yourname.yourmod`. If you started
+from an example, rename its ID: two mods that keep `com.example.team-cheers`
+cannot both load.
+
+`DisplayName` <Since v={2} /> is optional. A player who cannot join because of
+your mod reads it, with the ID, instead of the ID alone.
+
+## Compatibility
+
+When a player joins, the host compares its manifest with the joining player's.
+Each side's range must accept the other side's version: the host's
+`MinimumPeerVersion`/`MaximumPeerVersion` must accept the client's `Version`,
+and the client's range must accept the host's. An empty bound accepts any
+version.
+
+A bound compares only the components you write. `MaximumPeerVersion = new
+Version(1, 9)` accepts every `1.9.x`, and `MinimumPeerVersion = new Version(1, 2)`
+accepts `1.2.0` and later. A missing component of a peer's version counts as `0`.
+
+| Case | `Optional` | `Required` |
+| --- | --- | --- |
+| Both sides compatible | Enabled for that player | Enabled for that player |
+| Missing on the client | Player joins, extension off for them | Host rejects the player |
+| Missing on the host | Player joins, extension off for them | Host rejects the player (when the client requires it) |
+| Versions incompatible | Player joins, extension off for them | Host rejects the player |
+
+The host then tells every admitted client which extensions are enabled for
+each player. Check `extension.IsEnabledForPlayer(playerId)` before you show a
+player something that depends on an optional extension.
+
+<Callout type="warn" title="Contracts are part of your version">
+  Bump your extension `Version` when you change a contract, and narrow the peer
+  range when the change is incompatible: renaming a command, state or event, or
+  changing a payload's shape, breaks players on the old version.
+</Callout>

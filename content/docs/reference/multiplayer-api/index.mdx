@@ -1,0 +1,28 @@
+---
+title: MultiplayerApi
+api: MultiplayerApi
+---
+
+The static entry point of the API. Read the session, the players and the lobby
+from it, subscribe to its events, and register your extension with
+[`RegisterExtension`](/docs/reference/multiplayer-api/register-extension).
+
+See [sessions and players](/docs/modding/sessions-and-players) in the modding guide.
+
+## Example
+
+```csharp
+public override void OnInitializeMelon()
+{
+    _extension = MultiplayerApi.RegisterExtension(
+        new ExtensionRegistration(
+            "com.yourname.goals", new Version(1, 0, 0)));
+    _score = _extension.RegisterState<int>("score");
+
+    MultiplayerApi.SessionReady += () => LoggerInstance.Msg(
+        $"{MultiplayerApi.Players.Count} players, " +
+        $"host: {MultiplayerApi.IsHost}");
+    MultiplayerApi.SessionEnded += () =>
+        LoggerInstance.Msg("Session over.");
+}
+```

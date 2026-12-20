@@ -1,0 +1,13 @@
+---
+title: IsHost
+api: MultiplayerApi.IsHost
+runs: shared
+---
+
+## Example
+
+```csharp
+if (!MultiplayerApi.IsHost) return;
+
+var result = extension.Commit(context => context.Set(round, 2));
+```

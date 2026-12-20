@@ -1,0 +1,81 @@
+---
+title: Sessions and players
+description: Know when the API is ready, who is in the lobby, and what each player is doing.
+---
+
+`MultiplayerApi` tells you about the session the local player is in.
+
+| Member | Purpose |
+| --- | --- |
+| `IsConnected`, `IsHost` | Whether the local player is in a session, and whether they host it. |
+| `IsSessionReady` <Since v={2} /> | The host has admitted the local player: commands now reach it. |
+| `LocalPlayer`, `Players` | The local player and the current roster. |
+| `TryGetPlayer(id, out player)` <Since v={2} /> | One player of the roster, by ID. |
+| `TryGetPresence(id, out presence)` <Since v={2} /> | What that player is doing (`InMenu`, `Loading`, `InGame`, `Bivouac`, or `Unknown`) and their scene. |
+| `PlayerPresenceChanged` <Since v={2} /> | A player's activity or scene changed, the local player's included. |
+| `TryGetPlayerPose(id, out pose)` <Since v={2} /> | Where that player stands and faces, on this player's screen. |
+| `TryGetLobby(out lobby)` <Since v={2} /> | The lobby's room code, mode, world, size, and whether it is public. |
+| `IsLobbyPanelOpen`, `TryOpenLobbyPanel()` <Since v={2} /> | Whether CairnMP's lobby panel is on screen, and opening it. |
+| `InstalledVersion` <Since v={2} /> | The API version of the CairnMP installed with the game. |
+| `SessionReady` | The local player is in a session and the API can be used. |
+| `SessionEnded` | The session is over; pending commands completed as `Unavailable` and state was cleared. |
+| `PlayerJoined`, `PlayerLeft` | Roster changes. |
+| `ExtensionDisabled` | The circuit breaker disabled an extension on this peer. |
+
+## Player IDs
+
+`MultiplayerPlayer.Id` is a CairnMP player ID, valid for the current session
+only. It is not a Steam ID; CairnMP never exposes Steam IDs to extensions.
+
+## Subscribing late
+
+`SessionReady` fires once per session. If your mod subscribes late, check
+`IsSessionReady` first:
+
+```csharp
+if (MultiplayerApi.IsSessionReady) OnSessionReady();
+MultiplayerApi.SessionReady += OnSessionReady;
+```
+
+## Scenes
+
+`PlayerPresence.SceneName` <Since v={2} /> is the gameplay scene CairnMP
+reports for that player, such as `2_Kami`. It is the last gameplay zone that
+player's game loaded, which is not always where they stand: Cairn loads the
+zones around the climber, so two climbers side by side can report different
+ones. It also lags behind a scene your mod loads itself.
+
+Read the pose to know where a player is, and keep your own mode or level in an
+[owned state](/docs/modding/owned-state).
+
+## Poses <Since v={2} /> [#poses]
+
+`TryGetPlayerPose` reads any player who is in game, the local one included.
+`Position` is the climber's body root, about hip height: the point CairnMP
+builds each climber's animation from, the same for every player.
+
+When `pose.FromBody` is true, it follows their body as your game draws it this
+frame, smooth enough for a camera to follow. While your game does not show
+them, during a load for instance, it is where their last animation frame put
+it, and `FromBody` is false. Call it on the game thread: elsewhere it returns
+false.
+
+```csharp
+if (MultiplayerApi.TryGetPlayerPose(playerId, out var pose)
+    && pose.FromBody)
+{
+    FollowCamera(pose.Position, pose.YawDegrees);
+}
+```
+
+## The lobby <Since v={2} /> [#the-lobby]
+
+`TryGetLobby` reads the lobby the local player is in, while connected: its mode
+and world, its size, and whether it is public.
+
+`LobbyInfo.RoomCode` is the code friends type to join. Show it to the local
+player, and never send it anywhere: anyone who holds it can join.
+
+`TryOpenLobbyPanel` opens CairnMP's lobby panel from the main menu, as
+CairnMP's own shortcut does, and returns false anywhere else. While
+`IsLobbyPanelOpen` is true, leave keyboard and controller input to the panel.

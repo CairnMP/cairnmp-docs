@@ -1,0 +1,74 @@
+---
+title: Contribute to CairnMP
+description: What you need, how to run the checks, and what a reviewable pull request looks like.
+---
+
+CairnMP is open source under the AGPL-3.0, in the
+[cairnmp-mod](https://github.com/CairnMP/cairnmp-mod) repository. Its
+[CONTRIBUTING.md](https://github.com/CairnMP/cairnmp-mod/blob/develop/CONTRIBUTING.md)
+is the reference; this page is the short version.
+
+## Before you start
+
+| Your contribution | What you need |
+| --- | --- |
+| Bug report or feature proposal | No local build required |
+| Documentation-only change | Repository checkout |
+| Portable protocol or architecture change | The .NET SDK pinned by `global.json` |
+| Mod or gameplay change | Local Cairn references and the .NET 6 runtime |
+| Native gameplay validation | Two clients and distinct Steam identities |
+
+For a substantial feature, open an issue before investing in implementation.
+This confirms scope and avoids duplicated work.
+
+## Set up
+
+1. Install the SDK pinned in `global.json`.
+2. Open `CairnMultiplayer.sln` in JetBrains Rider.
+3. Read the [architecture](/docs/contributing/architecture) before changing
+   layer dependencies.
+4. Read [Add a built-in feature](/docs/contributing/features) before adding
+   gameplay behavior.
+5. For mod changes, provide your own game references: the mod compiles against
+   Cairn, Unity and MelonLoader assemblies that are not in the repository.
+
+## Run the checks
+
+The portable checks work without Cairn installed. They are what CI runs:
+
+```bash
+dotnet restore CairnMultiplayer.Tests/CairnMultiplayer.Tests.csproj --locked-mode
+dotnet test CairnMultiplayer.Tests/CairnMultiplayer.Tests.csproj -c Release --no-restore
+node scripts/sync-versions.js --check
+```
+
+For mod changes, with your game references and the .NET 6 runtime, run the
+complete solution:
+
+```bash
+bash scripts/check.sh
+```
+
+Normal builds never deploy. Only `-p:DeployMod=true` installs a development
+build into the game.
+
+## Test gameplay
+
+Automated tests cannot exercise live Steam sessions or native IL2CPP behavior.
+Test gameplay changes with two clients when possible, then document the
+scenario, the expected behavior, the observed result, the host and client
+roles, and the checks you could not run.
+
+## Keep changes reviewable
+
+- One focused change per pull request, branched from `develop`.
+- Preserve published identifiers: extension namespaces, DLL names, preference
+  categories, Harmony IDs and wire identifiers, unless the change is a
+  documented compatibility break.
+- When the public API changes, update its documentation in the same pull
+  request.
+- Never commit proprietary assemblies, game saves, player logs or credentials.
+
+Report security issues privately, as
+[SECURITY.md](https://github.com/CairnMP/cairnmp-mod/blob/develop/SECURITY.md)
+explains.

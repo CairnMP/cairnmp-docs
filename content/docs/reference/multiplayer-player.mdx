@@ -1,0 +1,20 @@
+---
+title: MultiplayerPlayer
+api: MultiplayerPlayer
+members:
+  Id: "A CairnMP player ID, valid for the current session only. Never a Steam ID."
+  Name: "The player's name, as the lobby shows it."
+  IsLocal: "This is the player of this game."
+  IsHost: "This player hosts the session."
+---
+
+## Example
+
+```csharp
+foreach (var player in MultiplayerApi.Players)
+{
+    string tags = (player.IsHost ? " (host)" : "")
+        + (player.IsLocal ? " (you)" : "");
+    LoggerInstance.Msg($"#{player.Id} {player.Name}{tags}");
+}
+```

@@ -1,0 +1,29 @@
+---
+title: Move players
+description: Move a player from the host, as /bring does.
+status: API 2
+---
+
+On the host, `TeleportPlayer` moves a player who is in game, as
+[`/bring`](/docs/hosting/host-commands) does:
+
+```csharp
+// In a host command handler: move the sender once the transaction
+// commits.
+context.AfterCommit(() =>
+    extension.TeleportPlayer(context.Sender.Id, StartLine, 90f));
+```
+
+- The host's own climber moves at once. Any other player gets the request
+  `/bring` sends. Their game still refuses while they climb, fall or rest in a
+  bivouac, and tells them in the chat.
+- It returns false off the host or the game thread, for a player who is not in
+  game, and for a position that is outside the world or not a number. A bad
+  position is refused and never thrown, so a request built from a player's
+  input cannot count toward the circuit breaker.
+- True means the host's climber moved, or the request left. It does not
+  confirm another player's move: read their
+  [pose](/docs/modding/sessions-and-players#poses) to check.
+- A pose's `Position` is at hip height. Aimed at it, a teleport lands where
+  `/tp` would, on the other climber's spot: aim a little beside them to keep
+  the two apart.

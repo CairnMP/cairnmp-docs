@@ -1,0 +1,17 @@
+{
+  "title": "HostCommandContext<TRequest>",
+  "pages": [
+    "---Properties---",
+    "request",
+    "sender",
+    "---Methods---",
+    "after-commit",
+    "broadcast",
+    "reject",
+    "remove",
+    "remove-for-player",
+    "send-to",
+    "set",
+    "set-for-player"
+  ]
+}

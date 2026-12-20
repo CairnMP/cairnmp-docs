@@ -1,0 +1,16 @@
+---
+title: Broadcast
+api: HostCommandContext.Broadcast
+runs: host
+---
+
+## Example
+
+```csharp
+context.Broadcast(scored, context.Request);
+```
+
+## Notes
+
+The event reaches every peer that has the extension, the host and the sender
+included, after the state changes of the same transaction.

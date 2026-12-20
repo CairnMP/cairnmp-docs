@@ -1,0 +1,26 @@
+---
+title: "MultiplayerStream<T>"
+api: MultiplayerStream
+---
+
+Created by [`RegisterStream`](/docs/reference/multiplayer-extension/register-stream).
+Use a stream for values that change many times a second and that nobody needs
+later, such as a cursor. See [streams](/docs/modding/streams).
+
+## Example
+
+```csharp
+public sealed class CursorPosition
+{
+    public float X { get; set; }
+    public float Y { get; set; }
+}
+
+var cursor = extension.RegisterStream<CursorPosition>("cursor");
+cursor.Received += message =>
+    DrawCursor(message.SourcePlayerId, message.Payload);
+
+// From OnUpdate, a few times a second:
+// the host relays up to 60 a second.
+cursor.Send(new CursorPosition { X = x, Y = y });
+```

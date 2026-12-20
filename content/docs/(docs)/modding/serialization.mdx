@@ -1,0 +1,45 @@
+---
+title: Serialize payloads
+description: The default JSON codec, custom codecs, and how large a payload can be.
+---
+
+Payloads use `PayloadCodec<T>.Json` by default, built on `System.Text.Json`
+with its default options: only public properties are serialized, and names are
+case-sensitive. Plain classes with public `get`/`set` properties are the
+simplest payloads.
+
+```csharp
+public sealed class CheerRequest
+{
+    public CheerKind Kind { get; set; }
+}
+```
+
+Public fields are not serialized by the default JSON codec: use properties.
+
+## Custom codecs
+
+Use a custom codec for a compact format or explicit schema migration:
+
+```csharp
+var codec = new PayloadCodec<MyPayload>(Serialize, Deserialize);
+var command = extension.RegisterCommand("custom", Handle, codec);
+```
+
+`Serialize` turns a value into bytes, and `Deserialize` turns bytes back into
+a value, or throws when the bytes are invalid.
+
+A deserialized payload can still hold any value: a missing JSON property
+becomes its default, and a modified client can send numbers far out of range.
+Check values in the handler.
+
+## Size limits
+
+| Payload | Serialized limit |
+| --- | --- |
+| Command request or event | 48 KiB |
+| State value | 1 MiB <Since v={2} /> |
+| Stream payload <Since v={2} /> | 900 bytes |
+
+Keep state small: it is resent in full on every change and to every late
+joiner, and every peer deserializes it on the game thread.

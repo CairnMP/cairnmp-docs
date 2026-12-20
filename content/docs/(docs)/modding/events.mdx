@@ -1,0 +1,42 @@
+---
+title: Events
+description: One-off notifications from the host, for effects a late joiner does not need.
+---
+
+Events are not kept. Use them for effects that a player joining later does not
+need to see: a sound, a banner, a burst of particles.
+
+```csharp
+var scored = extension.RegisterEvent<int>("scored");
+
+scored.Received += message =>
+    Log($"Player {message.SourcePlayerId} scored {message.Payload}");
+```
+
+The host publishes an event with `context.Broadcast(event, payload)`, in a
+command handler or in `extension.Commit`.
+
+`SourcePlayerId` is the player whose command produced the event, or the host
+for `Commit`. `Broadcast` reaches every peer that has the extension enabled,
+including the host and the sender.
+
+## Send to some players <Since v={2} /> [#send-to-some-players]
+
+`SendTo` sends an event to one player, or to a list of players, and to nobody
+else:
+
+```csharp
+context.SendTo(hint, context.Sender.Id, "The top hold is loose.");
+context.SendTo(regroup, teamIds, new Regroup { Camp = "Arch" });
+```
+
+The host receives it only when it is one of those players. A player who is not
+in the session, or does not have the extension, is skipped.
+
+<Callout title="Need it later? Use state">
+  Use [replicated state](/docs/modding/state) instead whenever a player joining
+  later must know the current value. An event is gone once sent.
+</Callout>
+
+States are applied before events in the same transaction, so a `Received`
+handler already sees the state its command set.

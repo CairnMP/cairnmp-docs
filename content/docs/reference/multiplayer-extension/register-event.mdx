@@ -1,0 +1,17 @@
+---
+title: RegisterEvent
+api: MultiplayerExtension.RegisterEvent
+runs: shared
+---
+
+## Example
+
+```csharp
+var scored = extension.RegisterEvent<int>("scored");
+scored.Received += message => PlayCheer(message.SourcePlayerId);
+```
+
+## Notes
+
+Only the host publishes events, with `Broadcast` or `SendTo`. See
+[events](/docs/modding/events).

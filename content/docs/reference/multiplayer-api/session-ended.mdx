@@ -1,0 +1,16 @@
+---
+title: SessionEnded
+api: MultiplayerApi.SessionEnded
+runs: shared
+---
+
+## Example
+
+```csharp
+MultiplayerApi.SessionEnded += () => scoreboard.Hide();
+```
+
+## Notes
+
+When it fires, pending commands have completed as `Unavailable`, and every
+replicated value was cleared.

@@ -1,0 +1,27 @@
+---
+title: ExtensionRegistration
+api: ExtensionRegistration
+members:
+  ExtensionRegistration: "`id` is 3 to 64 lowercase ASCII characters, such as `com.yourname.yourmod`. `version` is your extension's version."
+  Id: "The extension ID."
+  Version: "The extension version."
+  MinimumPeerVersion: "The oldest version of your extension you accept from another player. Empty accepts any version."
+  MaximumPeerVersion: "The newest version you accept. A bound compares only the components you write: `new Version(1, 9)` accepts every `1.9.x`."
+  Requirement: "`Optional` by default."
+---
+
+## Example
+
+```csharp
+var registration = new ExtensionRegistration(
+    "com.yourname.goals", new Version(1, 2, 0))
+{
+    DisplayName = "Shared Goals",
+    MinimumPeerVersion = new Version(1, 2),
+    MaximumPeerVersion = new Version(1, 9),
+    Requirement = ExtensionRequirement.Required,
+};
+```
+
+See [register an extension](/docs/modding/extensions) for the ID rules and the
+compatibility table.

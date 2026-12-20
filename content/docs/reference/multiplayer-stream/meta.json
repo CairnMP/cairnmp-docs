@@ -1,0 +1,9 @@
+{
+  "title": "MultiplayerStream<T>",
+  "pages": [
+    "---Methods---",
+    "send",
+    "---Events---",
+    "received"
+  ]
+}

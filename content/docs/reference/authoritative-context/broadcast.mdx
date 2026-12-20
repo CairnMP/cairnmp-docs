@@ -1,0 +1,13 @@
+---
+title: Broadcast
+api: AuthoritativeContext.Broadcast
+runs: host
+---
+
+## Example
+
+```csharp
+extension.Commit(context => context.Broadcast(roundStarted, 2););
+```
+
+Works as [`HostCommandContext.Broadcast`](/docs/reference/host-command-context/broadcast).

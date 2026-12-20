@@ -1,0 +1,21 @@
+---
+title: Send
+api: MultiplayerStream.Send
+runs: shared
+---
+
+## Example
+
+```csharp
+public override void OnUpdate()
+{
+    if (Time.time - _lastSent < 1f / 20) return;
+    _lastSent = Time.time;
+    cursor.Send(new CursorPosition { X = x, Y = y });
+}
+```
+
+## Notes
+
+Each player may send 60 payloads a second per stream, after a burst of 30.
+See [limits](/docs/modding/limits).

@@ -1,0 +1,12 @@
+---
+title: Received
+api: MultiplayerStream.Received
+runs: shared
+---
+
+## Example
+
+```csharp
+cursor.Received += message =>
+    DrawCursor(message.SourcePlayerId, message.Payload);
+```

@@ -1,0 +1,29 @@
+---
+title: "MultiplayerCommand<TRequest>"
+api: MultiplayerCommand
+---
+
+A request a player sends to the host, created by
+[`RegisterCommand`](/docs/reference/multiplayer-extension/register-command). The
+host's handler validates it and stages its effects. See
+[commands](/docs/modding/commands).
+
+## Example
+
+```csharp
+var addScore = extension.RegisterCommand<int>("add-score", context =>
+{
+    if (context.Request is < 1 or > 10)
+    {
+        context.Reject("Add 1 to 10 points.");
+        return;
+    }
+    context.Set(score, score.Get() + context.Request);
+});
+
+// On any player, the host included:
+addScore.Send(2, result =>
+{
+    if (!result.Committed) extension.AddChatLine(result.Reason);
+});
+```

@@ -1,13 +1,20 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
-export const appName = 'My App';
+export const appName = 'CairnMP Documentation';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 
-// fill this with your actual GitHub info, for example:
+export const siteUrl = 'https://docs.cairnmultiplayer.com';
+export const mainSiteUrl = 'https://cairnmultiplayer.com';
+export const modRepoUrl = 'https://github.com/CairnMP/cairnmp-mod';
+export const exampleRepoUrl = 'https://github.com/CairnMP/cairnmp-mod-example';
+export const discordUrl = 'https://discord.gg/mNzWWYPmS4';
+export const guideUrl = `${mainSiteUrl}/guide`;
+
+/** The repository these pages are edited in, for the "Open on GitHub" link of each page. */
 export const gitConfig = {
-  user: 'fuma-nama',
-  repo: 'fumadocs',
+  user: 'CairnMP',
+  repo: 'cairnmp-docs',
   branch: 'main',
 };
 

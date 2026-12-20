@@ -1,0 +1,23 @@
+---
+title: "MultiplayerEventMessage<T>"
+api: MultiplayerEventMessage
+members:
+  SourcePlayerId: "The player whose command produced the event, the host for `Commit`, or the player who sent a stream value."
+  Payload: "The decoded value."
+---
+
+[`MultiplayerEvent`](/docs/reference/multiplayer-event) and
+[`MultiplayerStream`](/docs/reference/multiplayer-stream) both deliver it.
+
+## Example
+
+```csharp
+scored.Received += message =>
+{
+    int id = message.SourcePlayerId;
+    string who = MultiplayerApi.TryGetPlayer(id, out var player)
+        ? player.Name
+        : "Someone";
+    extension.AddChatLine($"{who} scored {message.Payload}.");
+};
+```

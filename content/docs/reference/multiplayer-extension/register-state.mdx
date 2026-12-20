@@ -1,0 +1,18 @@
+---
+title: RegisterState
+api: MultiplayerExtension.RegisterState
+runs: shared
+---
+
+## Example
+
+```csharp
+var score = extension.RegisterState<int>("score");
+score.Changed += change => scoreboard.Show(change.Value);
+```
+
+## Notes
+
+Only the host writes state, in a command handler or in
+[`Commit`](/docs/reference/multiplayer-extension/commit). Late joiners receive
+the current values. See [replicated state](/docs/modding/state).

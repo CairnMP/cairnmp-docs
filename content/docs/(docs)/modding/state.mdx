@@ -1,0 +1,65 @@
+---
+title: Replicated state
+description: Values the host owns, kept in step on every peer and replayed to players who join later.
+---
+
+The host keeps state and replays it automatically to players who join later:
+
+```csharp
+score.Changed += change =>
+{
+    if (!change.Removed)
+        Log($"Score revision {change.Revision}: {change.Value}");
+};
+```
+
+Only a command handler or `extension.Commit` on the host can change state.
+
+## Write state
+
+- `context.Set(state, value)` writes global state, and `context.Remove(state)`
+  clears it.
+- `context.SetForPlayer(state, playerId, value)` and `RemoveForPlayer` write
+  state scoped to one CairnMP player ID. `change.ScopePlayerId` is that ID, or
+  `0` for global state.
+- Player-scoped state is removed automatically, with a `Changed` notification,
+  when that player leaves.
+
+## Read state
+
+Every peer reads its latest copy with `TryGet` or `TryGetForPlayer`, or with
+`Get(fallback)` and `GetForPlayer(playerId, fallback)` <Since v={2} /> when a
+default value will do.
+
+`PlayerValues` <Since v={2} /> holds every player-scoped value by player ID,
+which is handy for a lobby leaderboard:
+
+```csharp
+var bestTimes = extension.RegisterState<double>("best-times");
+
+foreach (var (playerId, best) in bestTimes.PlayerValues)
+    if (MultiplayerApi.TryGetPlayer(playerId, out var player))
+        Log($"{player.Name}: {best:0.0} s");
+```
+
+Updates arrive in order; a stale revision is ignored.
+
+## Large values
+
+A value can take up to 1 MiB <Since v={2} /> once serialized. Above 48 KiB, the
+host sends it in pieces, at a pace that leaves room for the climbers' own sync:
+a 1 MiB value takes about 8 seconds to reach each player.
+
+`Changed` fires once the whole value has arrived. If the host changes it again
+before then, players skip straight to the newer value.
+
+<Callout title="Keep state small">
+  State is resent in full on every change and to every late joiner, and every
+  peer deserializes it on the game thread. An extension holds at most 4 MiB of
+  state in total.
+</Callout>
+
+## When the session ends
+
+Every copy is cleared without a `Changed` notification. Subscribe to
+`MultiplayerApi.SessionEnded` to reset your own view.

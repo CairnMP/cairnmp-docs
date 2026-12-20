@@ -1,0 +1,23 @@
+---
+title: PlayerPresence
+api: PlayerPresence
+members:
+  PlayerId: "The player it describes."
+  Activity: "What the player is doing."
+---
+
+Read it with [`TryGetPresence`](/docs/reference/multiplayer-api/try-get-presence),
+or follow it with
+[`PlayerPresenceChanged`](/docs/reference/multiplayer-api/player-presence-changed).
+
+## Example
+
+```csharp
+MultiplayerApi.PlayerPresenceChanged += presence =>
+{
+    if (!MultiplayerApi.TryGetPlayer(presence.PlayerId, out var player))
+        return;
+    LoggerInstance.Msg(
+        $"{player.Name}: {presence.Activity} in {presence.SceneName}");
+};
+```

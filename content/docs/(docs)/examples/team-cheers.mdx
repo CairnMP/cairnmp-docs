@@ -1,0 +1,206 @@
+---
+title: Team cheers
+description: A complete mod, read from its entry point to its host handler.
+---
+
+In a session, players press **F7**, **F8** or **F9** to cheer: "Nice move!",
+"Let's take a break." or "Summit!". The host checks each cheer, counts it for the
+team and for the player, and every player's log shows it.
+
+| What it shows | Where |
+| --- | --- |
+| Registering an extension with a version range | `TeamCheers.Register` |
+| A client command the host validates and rate-limits | `TeamCheers.HandleCheer` |
+| Global and per-player state, replayed to late joiners | `team-cheers`, `cheers-by-player` |
+| A transient event sent to every peer | `cheered` |
+| A host-initiated update | `TeamCheers.OnSessionReady` |
+| Reading a command result on the game thread | `TeamCheers.Update` |
+| Running solo when CairnMP is not installed | `ExampleMod.OnInitializeMelon` |
+
+The code below comes from the
+[cairnmp-mod-example](https://github.com/CairnMP/cairnmp-mod-example)
+repository. It is written for API 1, so it runs on today's CairnMP releases.
+
+## The entry point
+
+`ExampleMod` is the MelonLoader mod. It never touches the API itself: it calls
+`TeamCheers`, and catches the missing assembly when CairnMP is not installed.
+
+```csharp title="src/ExampleMod.cs"
+// Loads without CairnMP: TeamCheers is only touched once the API resolved.
+[assembly: MelonOptionalDependencies("CairnMultiplayerMod")]
+
+public sealed class ExampleMod : MelonMod
+{
+    private bool _multiplayerAvailable;
+
+    public override void OnInitializeMelon()
+    {
+        try
+        {
+            TeamCheers.Register(LoggerInstance);
+            _multiplayerAvailable = true;
+        }
+        catch (FileNotFoundException)
+        {
+            LoggerInstance.Msg("CairnMP is not installed: multiplayer cheers are off.");
+        }
+    }
+
+    public override void OnUpdate()
+    {
+        if (!_multiplayerAvailable) return;
+
+        TeamCheers.Update();
+
+        var keyboard = Keyboard.current;
+        if (keyboard == null) return;
+        if (keyboard.f7Key.wasPressedThisFrame) TeamCheers.Request(CheerKind.NiceMove);
+        else if (keyboard.f8Key.wasPressedThisFrame) TeamCheers.Request(CheerKind.TakeABreak);
+        else if (keyboard.f9Key.wasPressedThisFrame) TeamCheers.Request(CheerKind.Summit);
+    }
+}
+```
+
+Every method of `TeamCheers` that `ExampleMod` calls is marked
+`[MethodImpl(MethodImplOptions.NoInlining)]`, so the API calls are never compiled
+into `ExampleMod` itself. See
+[Optional or required dependency](/docs/modding/setup#optional-or-required-dependency).
+
+## The payloads
+
+```csharp title="src/Payloads.cs"
+// Append new kinds at the end: peers read the number, not the name.
+public enum CheerKind
+{
+    NiceMove = 0,
+    TakeABreak = 1,
+    Summit = 2,
+}
+
+// Payloads go through System.Text.Json: a public class with get/set
+// properties.
+public sealed class CheerRequest
+{
+    public CheerKind Kind { get; set; }
+}
+```
+
+## Registration
+
+`Register` declares the extension and all its contracts at once, then
+subscribes to their changes and to the session events.
+
+```csharp title="src/TeamCheers.cs"
+_extension = MultiplayerApi.RegisterExtension(new ExtensionRegistration(
+    ExtensionId, new Version(1, 0, 0))
+{
+    // Players without this mod can still join; cheers are off for them.
+    Requirement = ExtensionRequirement.Optional,
+    MinimumPeerVersion = new Version(1, 0, 0),
+    MaximumPeerVersion = new Version(1, 0, 99),
+});
+
+_teamCheers = _extension.RegisterState<int>("team-cheers");
+_cheersByPlayer = _extension.RegisterState<int>("cheers-by-player");
+_cheered = _extension.RegisterEvent<CheerKind>("cheered");
+_cheer = _extension.RegisterCommand<CheerRequest>("cheer", HandleCheer);
+
+_teamCheers.Changed += change =>
+{
+    if (!change.Removed) _log.Msg($"Team cheers: {change.Value}");
+};
+_cheered.Received += OnCheered;
+
+MultiplayerApi.SessionReady += OnSessionReady;
+MultiplayerApi.SessionEnded += LastCheerByPlayer.Clear;
+MultiplayerApi.PlayerLeft += player => LastCheerByPlayer.Remove(player.Id);
+```
+
+`LastCheerByPlayer` is the host's own bookkeeping for the cooldown. It is not
+replicated, so the mod clears it itself when the session ends or a player
+leaves.
+
+## Sending a cheer
+
+`Request` sends the command, and `Update`, called every frame, reads the answer
+once it has arrived. Reading the task from `OnUpdate` keeps the game code on
+the game thread; with API 2, `Send` with a callback does the same in one call.
+
+```csharp title="src/TeamCheers.cs"
+internal static void Request(CheerKind kind)
+{
+    if (!MultiplayerApi.IsConnected || _pendingCheer != null) return;
+    _pendingCheer = _cheer.SendAsync(new CheerRequest { Kind = kind });
+}
+
+internal static void Update()
+{
+    if (_pendingCheer is not { IsCompleted: true }) return;
+    var result = _pendingCheer.Result;
+    _pendingCheer = null;
+    if (!result.Committed)
+        _log.Warning($"Cheer not sent ({result.Status}): {result.Reason}");
+}
+```
+
+## The host handler
+
+`HandleCheer` runs on the host only. It rejects unknown cheers and cheers that
+come too fast, then stages two state changes and an event in one transaction.
+
+```csharp title="src/TeamCheers.cs"
+private static void HandleCheer(HostCommandContext<CheerRequest> context)
+{
+    var request = context.Request;
+    if (request == null || !Enum.IsDefined(request.Kind))
+    {
+        context.Reject("Unknown cheer.");
+        return;
+    }
+
+    int senderId = context.Sender.Id;
+    var now = DateTime.UtcNow;
+    if (LastCheerByPlayer.TryGetValue(senderId, out var last)
+        && (now - last).TotalSeconds < CheerCooldownSeconds)
+    {
+        context.Reject("Wait a moment before cheering again.");
+        return;
+    }
+
+    _teamCheers.TryGet(out var teamCheers);
+    _cheersByPlayer.TryGetForPlayer(senderId, out var playerCheers);
+    context.Set(_teamCheers, teamCheers + 1);
+    context.SetForPlayer(_cheersByPlayer, senderId, playerCheers + 1);
+    context.Broadcast(_cheered, request.Kind);
+    // Only start the cooldown once the cheer is really published.
+    context.AfterCommit(() => LastCheerByPlayer[senderId] = now);
+}
+```
+
+The cooldown starts in `AfterCommit`: if the transaction were discarded, the
+player would not have to wait for a cheer nobody saw.
+
+## Reacting on every peer
+
+The host publishes an explicit zero when the session starts, so every player
+sees the counter before the first cheer. Each peer then shows the cheers it
+receives.
+
+```csharp title="src/TeamCheers.cs"
+private static void OnSessionReady()
+{
+    if (MultiplayerApi.IsHost)
+        _extension.Commit(context => context.Set(_teamCheers, 0));
+}
+
+private static void OnCheered(MultiplayerEventMessage<CheerKind> message)
+{
+    // States are applied before events, so the count already includes this cheer.
+    _cheersByPlayer.TryGetForPlayer(message.SourcePlayerId, out var playerCheers);
+    _log.Msg($"{PlayerName(message.SourcePlayerId)}: {Describe(message.Payload)} ({playerCheers} so far)");
+}
+```
+
+A real mod would show the cheer on screen rather than in the log: `Received`
+runs on the game thread, where touching Cairn and Unity is safe.

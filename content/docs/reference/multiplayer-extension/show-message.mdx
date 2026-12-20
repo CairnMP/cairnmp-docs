@@ -1,0 +1,18 @@
+---
+title: ShowMessage
+api: MultiplayerExtension.ShowMessage
+runs: local
+gameThread: true
+---
+
+## Example
+
+```csharp
+extension.ShowMessage("round", "Round 2: reach the arch first.", 5f);
+```
+
+## Notes
+
+Message IDs follow the contract ID rules and belong to your mod: they never
+reach CairnMP's messages or another mod's. Line breaks become spaces, and
+rich-text tags show as typed.

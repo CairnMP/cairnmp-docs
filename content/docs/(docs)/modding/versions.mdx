@@ -1,0 +1,68 @@
+---
+title: API versions
+description: What API 2 adds to API 1, and how a mod checks which version it runs on.
+---
+
+`MultiplayerApi.Version` is the version of the public C# API. It is
+independent of both the CairnMP release version and the wire protocol version.
+
+| API | Ships with |
+| --- | --- |
+| 1 | Current releases, 2.9.2 at the time of writing |
+| 2 | The next CairnMP release (lobby protocol 20) |
+
+Version 2 only adds members: a mod built against version 1 keeps working.
+
+## Check the version you need
+
+Check with `>=`, never `==`: a mod that requires exactly version 1 turns itself
+off on version 2.
+
+`Version` is a constant, so your code sees the value it was compiled against,
+not the one installed. Read the installed value with
+[`InstalledVersion`](/docs/reference/multiplayer-api/installed-version). It is
+new in version 2: a mod that also runs on version 1 reads it by reflection:
+
+```csharp
+int installed = (int)typeof(MultiplayerApi)
+    .GetField(nameof(MultiplayerApi.Version))
+    .GetRawConstantValue();
+
+if (installed < 2)
+{
+    LoggerInstance.Warning(
+        "This mod needs CairnMP with mod API 2 or later.");
+    return;
+}
+```
+
+## What API 2 adds
+
+| Area | New in API 2 |
+| --- | --- |
+| Commands | `Send(request, onResult)`, with a callback on the game thread, and `Send(request)` |
+| State | `Get`, `GetForPlayer` and `PlayerValues`; values up to 1 MiB, sent in pieces |
+| Streams | `RegisterStream` and `MultiplayerStream<T>` |
+| Owned state | `RegisterOwnedState` and `OwnedState<T>`: a value each player sets for themselves |
+| Events | `SendTo`, to one player or a few |
+| Sessions | `IsSessionReady`, `TryGetPlayer`, `TryGetPresence`, `PlayerPresenceChanged`, `TryGetPlayerPose`, `TryGetLobby`, `IsLobbyPanelOpen`, `TryOpenLobbyPanel` and `InstalledVersion` |
+| Local player | `AddChatLine`, `RegisterChatCommand`, `ShowMessage` and `HideMessage` |
+| Host | `TeleportPlayer` |
+| Activities | `RequestContext` and `SessionContext` |
+| Registration | `DisplayName`, which players read when they cannot join because of your mod |
+
+## Behaviour changes in API 2
+
+- A version bound compares only the components it spells out, so a maximum of
+  `1.9` accepts every `1.9.x`.
+- A command whose request does not decode, or decodes to `null`, is rejected
+  before the handler runs. It does not count toward the circuit breaker.
+- A commit that would take an extension over its 4 MiB of state is rejected,
+  and does not count toward the circuit breaker either.
+- The ID `cairnmp`, and IDs that start with `cairnmp` and a separator, are
+  reserved for CairnMP: registering one throws.
+- A command sent before the host admits the player answers `Unavailable` at
+  once instead of timing out after 10 seconds.
+
+The [API Reference](/docs/reference) marks every type and member that needs
+version 2 with <Since v={2} />.

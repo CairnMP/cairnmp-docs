@@ -1,0 +1,24 @@
+---
+title: RegisterCommand
+api: MultiplayerExtension.RegisterCommand
+runs: shared
+---
+
+## Example
+
+```csharp
+var addScore = extension.RegisterCommand<int>("add-score", context =>
+{
+    if (context.Request is < 1 or > 10)
+    {
+        context.Reject("Add 1 to 10 points.");
+        return;
+    }
+    context.Set(score, score.Get() + context.Request);
+});
+```
+
+## Notes
+
+The handler runs on the host only, on the game thread. Without a codec, the
+request is serialized as JSON. See [commands](/docs/modding/commands).

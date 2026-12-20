@@ -1,0 +1,17 @@
+---
+title: Id
+api: MultiplayerExtension.Id
+runs: shared
+---
+
+The ID you registered, such as `com.yourname.goals`.
+
+## Example
+
+```csharp
+MultiplayerApi.ExtensionDisabled += (id, reason) =>
+{
+    if (id != extension.Id) return;
+    LoggerInstance.Error($"Multiplayer goals turned off: {reason}");
+};
+```

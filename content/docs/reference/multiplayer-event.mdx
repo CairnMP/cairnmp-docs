@@ -1,0 +1,20 @@
+---
+title: "MultiplayerEvent<T>"
+api: MultiplayerEvent
+members:
+  Received: "Raised for each event the host publishes to this player."
+---
+
+## Example
+
+```csharp
+var scored = extension.RegisterEvent<int>("scored");
+
+scored.Received += message => LoggerInstance.Msg(
+    $"Player {message.SourcePlayerId} scored {message.Payload}");
+```
+
+The host publishes it with
+[`Broadcast`](/docs/reference/host-command-context/broadcast) or
+[`SendTo`](/docs/reference/host-command-context/send-to). See
+[events](/docs/modding/events).

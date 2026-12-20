@@ -1,0 +1,42 @@
+---
+title: Limits and safety
+description: The bounds CairnMP enforces for every extension, and what it keeps from you.
+---
+
+CairnMP runs next to other people's games, with peers they do not control. These
+defaults keep one mod, or one modified client, from hurting a lobby.
+
+## Traffic
+
+- All extension traffic goes through the host. Everything but streams is
+  reliable and ordered.
+- The host sends each player at most about 128 KiB a second of extension
+  traffic, each mod in turn, so one mod's large state never holds back another
+  mod.
+- While a player is more than 8 MiB behind on a mod's traffic, that mod's
+  commands and `Commit` calls answer `Unavailable` without reaching your
+  handler.
+
+## Commands
+
+- Commands time out locally after 10 seconds without an answer from the host.
+- A player may send at most 120 calls to the same command every 10 seconds;
+  further calls are `Rejected` until the window ends.
+- Unknown commands and disabled extensions are rejected without ending the
+  session.
+
+## Sizes
+
+| What | Limit |
+| --- | --- |
+| Command request or event | 48 KiB serialized |
+| One state value | 1 MiB serialized <Since v={2} /> |
+| All the state of one extension | 4 MiB |
+| Stream payload | 900 bytes, 60 a second per player and stream after a burst of 30 <Since v={2} /> |
+
+## Isolation
+
+- Exceptions in your code are isolated from CairnMP and from other extensions.
+  Repeated failures disable your extension through the
+  [circuit breaker](/docs/modding/transactions#the-circuit-breaker).
+- Steam IDs, peers, packet writers and transport objects are not exposed.

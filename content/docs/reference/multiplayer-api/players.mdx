@@ -1,0 +1,22 @@
+---
+title: Players
+api: MultiplayerApi.Players
+runs: shared
+---
+
+## Example
+
+```csharp
+foreach (var player in MultiplayerApi.Players)
+{
+    string host = player.IsHost ? " (host)" : "";
+    LoggerInstance.Msg($"{player.Id}: {player.Name}{host}");
+}
+```
+
+## Notes
+
+The roster of the current session, the local player included. Listen to
+[`PlayerJoined`](/docs/reference/multiplayer-api/player-joined) and
+[`PlayerLeft`](/docs/reference/multiplayer-api/player-left) to follow its
+changes.

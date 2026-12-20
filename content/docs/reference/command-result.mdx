@@ -1,0 +1,22 @@
+---
+title: CommandResult
+api: CommandResult
+members:
+  CommandResult: "Built by CairnMP. Your code receives it."
+  RequestId: "The ID of the request this answers."
+  Status: "The outcome."
+  Reason: "Why the command did not commit. Never `null`; empty when there is nothing to say."
+  Committed: "`true` when `Status` is `Committed`."
+---
+
+## Example
+
+```csharp
+addScore.Send(2, result =>
+{
+    if (result.Committed) return;
+    extension.AddChatLine(result.Status == CommandStatus.Rejected
+        ? result.Reason
+        : $"Could not add points ({result.Status}).");
+});
+```

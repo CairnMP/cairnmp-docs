@@ -5,6 +5,10 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  async redirects() {
+    // The documentation home is /docs, as on docs.fivem.net.
+    return [{ source: '/', destination: '/docs', permanent: false }];
+  },
   async rewrites() {
     return [
       {

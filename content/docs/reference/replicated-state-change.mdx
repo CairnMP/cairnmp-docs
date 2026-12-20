@@ -1,0 +1,19 @@
+---
+title: "ReplicatedStateChange<T>"
+api: ReplicatedStateChange
+members:
+  Revision: "Grows with each change of that value. CairnMP drops a change older than the one it holds."
+  Removed: "The value was removed. `Value` is then the default."
+  Value: "The new value."
+---
+
+## Example
+
+```csharp
+lap.Changed += change =>
+{
+    if (change.ScopePlayerId == 0) return;
+    if (change.Removed) standings.Remove(change.ScopePlayerId);
+    else standings.Set(change.ScopePlayerId, change.Value);
+};
+```

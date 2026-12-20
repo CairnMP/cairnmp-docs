@@ -1,0 +1,92 @@
+---
+title: Quick start
+description: Build the example mod, run it in a session, then make it yours.
+---
+
+The fastest way to start is the
+[cairnmp-mod-example](https://github.com/CairnMP/cairnmp-mod-example)
+repository. It builds a working integration, **team cheers**, that you can
+rename and extend. In a session, players press **F7**, **F8** or **F9** to send
+a cheer, and the host keeps a shared count.
+
+## Requirements
+
+- *Cairn* with [CairnMP](https://github.com/CairnMP/cairnmp-mod/releases)
+  installed, launched at least once so MelonLoader generates its IL2CPP
+  assemblies.
+- The [.NET SDK](https://dotnet.microsoft.com/download) 6 or later. Mods target
+  `net6.0`, because MelonLoader hosts mods in .NET 6.
+
+The build references assemblies from your own game install: CairnMP,
+MelonLoader, and the IL2CPP assemblies MelonLoader generated. None of them is
+copied into the build output. Don't commit them.
+
+## Build and run it
+
+<Steps>
+<Step>
+
+### Clone the example
+
+```bash
+git clone https://github.com/CairnMP/cairnmp-mod-example.git
+cd cairnmp-mod-example
+```
+
+</Step>
+<Step>
+
+### Point the build at your game
+
+The project needs the folder that holds `Mods` and `MelonLoader`. Pass it on
+the command line, or set the `CAIRN_DIR` environment variable:
+
+```bash
+dotnet build src/CairnMpModExample.csproj -c Release -p:CairnDir="/path/to/Cairn"
+```
+
+On Windows, the build also finds the copy of Cairn that CairnMP launches, in
+`%LOCALAPPDATA%\CairnMultiplayerData\game`. On Linux with Proton, the game
+folder is inside the game's Proton prefix.
+
+</Step>
+<Step>
+
+### Install it
+
+Copy `CairnMpModExample.dll` into the game's `Mods` folder, next to
+`CairnMultiplayerMod.dll`, or build with `-p:DeployMod=true` to copy it for
+you. Start Cairn through CairnMP: `MelonLoader/Latest.log` shows
+`CairnMP integration ready`.
+
+</Step>
+<Step>
+
+### Try it with a second player
+
+Host a lobby, and have a second player with the same mod join. Press **F7**,
+**F8** or **F9**: both logs show the cheer and the team count.
+
+</Step>
+</Steps>
+
+Players without the mod can still join: the extension is `Optional`, so cheers
+are simply off for them. Failures in your extension appear in the log under
+`[Extensions:com.example.team-cheers]`.
+
+## Make it yours
+
+1. Rename the project, the namespace and the `MelonInfo` attribute in
+   `ExampleMod.cs`.
+2. Change `ExtensionId` in `TeamCheers.cs` to a reverse-domain ID you own, in
+   lowercase. Two mods with the same ID cannot load together.
+3. Replace the cheers with your own commands, state and events. Keep every
+   `CairnMultiplayer.Api` call in classes that the mod's entry point only
+   reaches through non-inlined methods, so the mod still loads without CairnMP
+   ([why](/docs/modding/setup#optional-or-required-dependency)).
+4. Bump the extension version when you change a contract, and narrow the peer
+   version range when the change is incompatible
+   ([compatibility](/docs/modding/extensions#compatibility)).
+
+The [team cheers walkthrough](/docs/examples/team-cheers) explains the example
+line by line.

@@ -1,0 +1,27 @@
+{
+  "title": "Modding guide",
+  "pages": [
+    "quick-start",
+    "setup",
+    "extensions",
+    "---Primitives---",
+    "primitives",
+    "commands",
+    "state",
+    "owned-state",
+    "events",
+    "streams",
+    "---Going further---",
+    "transactions",
+    "game-thread",
+    "serialization",
+    "sessions-and-players",
+    "talk-to-players",
+    "move-players",
+    "activities",
+    "limits",
+    "coexistence",
+    "checklist",
+    "versions"
+  ]
+}

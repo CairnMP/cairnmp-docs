@@ -1,0 +1,14 @@
+{
+  "title": "ReplicatedState<T>",
+  "pages": [
+    "---Properties---",
+    "player-values",
+    "---Methods---",
+    "get",
+    "get-for-player",
+    "try-get",
+    "try-get-for-player",
+    "---Events---",
+    "changed"
+  ]
+}

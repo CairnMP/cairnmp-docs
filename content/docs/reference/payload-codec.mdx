@@ -1,0 +1,39 @@
+---
+title: "PayloadCodec<T>"
+api: PayloadCodec
+members:
+  PayloadCodec: "Throws `ArgumentNullException` when either function is `null`. `deserialize` throws when the bytes are invalid."
+  Serialize: "Turns a value into bytes."
+  Deserialize: "Turns bytes back into a value."
+  Json: "The default: `System.Text.Json` with its default options. Only public properties are serialized, and names are case-sensitive."
+---
+
+## Example
+
+A compact codec for a position: 8 bytes, where JSON takes 20 or more.
+
+```csharp
+var positionCodec = new PayloadCodec<CursorPosition>(
+    value =>
+    {
+        var bytes = new byte[8];
+        BitConverter.TryWriteBytes(bytes.AsSpan(0, 4), value.X);
+        BitConverter.TryWriteBytes(bytes.AsSpan(4, 4), value.Y);
+        return bytes;
+    },
+    bytes =>
+    {
+        if (bytes.Length != 8)
+            throw new FormatException("A position is 8 bytes.");
+        return new CursorPosition
+        {
+            X = BitConverter.ToSingle(bytes, 0),
+            Y = BitConverter.ToSingle(bytes, 4),
+        };
+    });
+
+var cursor = extension.RegisterStream("cursor", positionCodec);
+```
+
+A decoded value can still hold any number, `NaN` included: check it before you
+use it. See [serialization](/docs/modding/serialization).

@@ -1,0 +1,15 @@
+---
+title: IsSessionReady
+api: MultiplayerApi.IsSessionReady
+runs: shared
+---
+
+## Example
+
+[`SessionReady`](/docs/reference/multiplayer-api/session-ready) fires once per
+session. A mod that subscribes late checks this property first:
+
+```csharp
+if (MultiplayerApi.IsSessionReady) OnSessionReady();
+MultiplayerApi.SessionReady += OnSessionReady;
+```

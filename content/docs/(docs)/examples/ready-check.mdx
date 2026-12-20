@@ -1,0 +1,111 @@
+---
+title: Ready check
+description: /ready in the chat; the host starts a countdown once everyone is ready.
+status: API 2
+---
+
+Each player types `/ready`. Everyone sees how many players are ready, and once
+all of them are, the host starts a ten-second countdown on every screen. Then
+everyone's mark is cleared for the next round.
+
+| What it shows | Where |
+| --- | --- |
+| A value each player sets for themselves | `ready`, an [owned state](/docs/modding/owned-state) |
+| A chat command | `/ready`, [`RegisterChatCommand`](/docs/reference/multiplayer-extension/register-chat-command) |
+| A host decision without a command | [`Commit`](/docs/reference/multiplayer-extension/commit) in `Update` |
+| An event and a line on screen | `countdown`, [`ShowMessage`](/docs/reference/multiplayer-extension/show-message) |
+
+```csharp title="ReadyCheck.cs"
+using System;
+using System.Linq;
+using CairnMultiplayer.Api;
+
+internal static class ReadyCheck
+{
+    private const int CountdownSeconds = 10;
+
+    private static MultiplayerExtension _extension;
+    private static OwnedState<bool> _ready;
+    private static MultiplayerEvent<int> _countdown;
+    private static bool _everyoneReady;
+
+    internal static void Register()
+    {
+        _extension = MultiplayerApi.RegisterExtension(
+            new ExtensionRegistration(
+                "com.yourname.readycheck", new Version(1, 0, 0))
+            {
+                DisplayName = "Ready Check",
+            });
+
+        _ready = _extension.RegisterOwnedState<bool>("ready");
+        _countdown = _extension.RegisterEvent<int>("countdown");
+
+        _ready.Changed += _ => OnReadyChanged();
+        _countdown.Received += message =>
+        {
+            _extension.ShowMessage("countdown",
+                $"Climb in {message.Payload} seconds!", 5f);
+            _ready.RemoveMine();
+        };
+    }
+
+    /// <summary>
+    /// Chat commands need CairnMP started: call it from
+    /// OnLateInitializeMelon.
+    /// </summary>
+    internal static void AddChatCommand()
+    {
+        _extension.RegisterChatCommand(
+            "ready", "/ready", "Tells the lobby you are ready.",
+            _ => _ready.SetMine(true, result =>
+            {
+                if (!result.Committed)
+                    _extension.AddChatLine(result.Reason);
+            }));
+    }
+
+    /// <summary>
+    /// Called every frame: the host starts the countdown once everyone
+    /// is ready.
+    /// </summary>
+    internal static void Update()
+    {
+        if (!_everyoneReady || !MultiplayerApi.IsHost) return;
+        _everyoneReady = false;
+
+        var result = _extension.Commit(
+            context => context.Broadcast(_countdown, CountdownSeconds));
+        if (!result.Committed)
+            _extension.AddChatLine($"No countdown: {result.Reason}");
+    }
+
+    private static void OnReadyChanged()
+    {
+        int ready = MultiplayerApi.Players
+            .Count(p => _ready.GetForPlayer(p.Id));
+        int total = MultiplayerApi.Players.Count;
+        _extension.ShowMessage("ready", $"{ready}/{total} ready", 4f);
+        _everyoneReady = ready == total;
+    }
+}
+```
+
+```csharp title="ReadyCheckMod.cs"
+public sealed class ReadyCheckMod : MelonMod
+{
+    public override void OnInitializeMelon() => ReadyCheck.Register();
+    public override void OnLateInitializeMelon() =>
+        ReadyCheck.AddChatCommand();
+    public override void OnUpdate() => ReadyCheck.Update();
+}
+```
+
+## Why it is built this way
+
+- **Nobody can mark someone else ready.** The host stores each `/ready` under
+  the sender's own ID: that is what an owned state guarantees.
+- **One player decides.** Every peer sees the same values, but only the host
+  sends the countdown, so it starts once.
+- **Each player clears their own mark.** The host cannot write another player's
+  owned value, so every game calls `RemoveMine` when the countdown arrives.

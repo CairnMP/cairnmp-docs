@@ -1,0 +1,12 @@
+---
+title: PlayerValues
+api: ReplicatedState.PlayerValues
+runs: shared
+---
+
+## Example
+
+```csharp
+foreach (var (playerId, laps) in lap.PlayerValues)
+    standings.Set(playerId, laps);
+```

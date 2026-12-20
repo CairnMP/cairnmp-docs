@@ -1,0 +1,37 @@
+---
+title: Streams
+description: Values a player sends many times a second, relayed by the host without validation.
+status: API 2
+---
+
+A stream <Since v={2} /> carries values a player sends many times a second,
+such as the position of an object they hold. It skips the host's validation:
+any player can send, and the host relays the payload to every other player with
+the extension.
+
+```csharp
+var cursor = extension.RegisterStream<CursorPosition>("cursor");
+cursor.Received += message =>
+    MoveCursor(message.SourcePlayerId, message.Payload);
+
+// Every frame, or as often as the value changes:
+cursor.Send(new CursorPosition { X = x, Y = y });
+```
+
+## Guarantees
+
+- Nothing is guaranteed. A payload can be lost or arrive out of order, and a
+  player who joins later never sees earlier ones. Send the full value each
+  time, not a change.
+- `Send` never throws. It returns `false` outside a ready session, when the
+  extension is off for the local player, or when the serialized value is
+  larger than 900 bytes. Use a compact codec: JSON gets large fast.
+- The sender never receives its own payloads.
+- The host relays up to 60 payloads a second per player and stream, after a
+  burst of 30, and drops the rest.
+
+<Callout type="warn" title="Any player can send anything">
+  A payload that does not decode is dropped and logged. It never counts toward
+  the [circuit breaker](/docs/modding/transactions#the-circuit-breaker), since
+  another player's mod may have sent it. Check the values in `Received`.
+</Callout>

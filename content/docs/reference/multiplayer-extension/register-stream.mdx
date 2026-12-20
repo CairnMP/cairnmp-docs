@@ -1,0 +1,18 @@
+---
+title: RegisterStream
+api: MultiplayerExtension.RegisterStream
+runs: shared
+---
+
+## Example
+
+```csharp
+var cursor = extension.RegisterStream<CursorPosition>("cursor");
+cursor.Received += message =>
+    DrawCursor(message.SourcePlayerId, message.Payload);
+```
+
+## Notes
+
+Streams carry values any player sends many times a second, without any
+guarantee of delivery. See [streams](/docs/modding/streams).

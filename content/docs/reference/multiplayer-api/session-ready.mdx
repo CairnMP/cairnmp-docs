@@ -1,0 +1,18 @@
+---
+title: SessionReady
+api: MultiplayerApi.SessionReady
+runs: shared
+---
+
+## Example
+
+```csharp
+MultiplayerApi.SessionReady += () => extension.AddChatLine(
+    MultiplayerApi.IsHost ? "You host this climb." : "Connected.");
+```
+
+## Notes
+
+Fires once per session, when the host has admitted the local player. A mod that
+subscribes late checks
+[`IsSessionReady`](/docs/reference/multiplayer-api/is-session-ready) first.

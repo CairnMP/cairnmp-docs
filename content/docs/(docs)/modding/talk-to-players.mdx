@@ -1,0 +1,51 @@
+---
+title: Chat and screen
+description: Write in the chat, add chat commands, and show short lines on screen.
+status: API 2
+---
+
+Your mod can write in CairnMP's chat, add its own chat commands, and show short
+lines on screen. All of it stays on the local player's screen: send an
+[event](/docs/modding/events) or replicate [state](/docs/modding/state) to
+reach the others. Call these on the game thread.
+
+```csharp
+extension.AddChatLine("Round 2 starts in 10 seconds.");
+
+IDisposable scoreCommand = extension.RegisterChatCommand(
+    "score", "/score <player>", "Shows a player's score.",
+    args => ShowScore(args.Trim()));
+
+extension.ShowMessage("round", "Round 2: reach the arch first.", 5f);
+extension.HideMessage("round");
+```
+
+## Chat lines
+
+`AddChatLine` writes a line as CairnMP's own notices are. Mods cannot read what
+players type.
+
+## Chat commands
+
+`RegisterChatCommand` adds `/score` to the chat and lists it in `/help` with its
+usage and description. `Tab` completes each `<player>` of the usage. The
+handler receives the text after the name.
+
+- A name is 1 to 32 ASCII letters, digits, `-` or `_`. A name CairnMP or
+  another mod has is refused with an `InvalidOperationException`.
+- Register commands once CairnMP has started, from `OnLateInitializeMelon` or
+  later. Dispose the result to remove the command.
+- If the handler throws, the chat shows `/score failed.` and CairnMP logs the
+  exception under `[Extensions:<your id>]`.
+
+## Lines on screen
+
+`ShowMessage` shows a line at the top left of the screen for the given number
+of seconds. Showing the same ID again replaces it. Message IDs follow the
+[contract ID rules](/docs/modding/extensions) and belong to your mod: they
+never reach CairnMP's messages or another mod's.
+
+## Text
+
+Text shows as written: line breaks become spaces, and rich-text tags show as
+typed. A line stops at 200 characters in the chat and 120 on screen.

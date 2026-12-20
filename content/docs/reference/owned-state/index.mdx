@@ -1,0 +1,30 @@
+---
+title: "OwnedState<T>"
+api: OwnedState
+---
+
+A value each player sets for themselves, created by
+[`RegisterOwnedState`](/docs/reference/multiplayer-extension/register-owned-state).
+The host checks every write and stores it under the sender's ID only. See
+[owned state](/docs/modding/owned-state).
+
+## Example
+
+```csharp
+public sealed class GymStatus
+{
+    public string Phase { get; set; }
+    public string Note { get; set; }
+}
+
+var status = extension.RegisterOwnedState<GymStatus>("status",
+    (sender, value) => value.Phase is "idle" or "ready" or "climbing"
+        ? null
+        : "Unknown phase.");
+
+status.SetMine(new GymStatus { Phase = "ready" });
+status.Changed += change => RefreshCard(change.ScopePlayerId);
+
+bool everyoneReady = MultiplayerApi.Players
+    .All(p => status.GetForPlayer(p.Id)?.Phase == "ready");
+```

@@ -1,0 +1,51 @@
+---
+title: Introduction
+description: How a MelonLoader mod takes part in a CairnMP session, and where to start.
+---
+
+`CairnMultiplayer.Api` lets another MelonLoader mod take part in a CairnMP
+session without touching Steam, peers or packets. Your mod declares typed
+commands, replicated state, events and streams. CairnMP negotiates
+compatibility when a player joins, routes every command to the host, and
+replicates what the host commits.
+
+## How it works
+
+CairnMP is host-authoritative: the player who owns the lobby decides. Your mod
+follows the same rule.
+
+1. A player's mod sends a **command**, an intention such as "add two points".
+2. The **host** runs your handler. It checks the request, then either rejects
+   it or stages changes: new **state** values and **events**.
+3. CairnMP publishes the changes to every player with your mod. State is
+   replayed to players who join later; events are not.
+
+**Streams** are the exception. They carry values a player sends many times a
+second, such as a position, and the host relays them without running your code.
+
+## Versions
+
+<Callout title="These pages describe API 2">
+  The public API has its own version, `MultiplayerApi.Version`, independent of
+  both the CairnMP release and the wire protocol. CairnMP 2.9.2 ships version 1.
+  Version 2 comes with the next release and only adds members: a mod built
+  against version 1 keeps working. Members that need version 2 carry an <Since v={2} /> mark.
+  See [API versions](/docs/modding/versions).
+</Callout>
+
+## Where to start
+
+<Cards>
+  <Card title="Quick start" href="/docs/modding/quick-start">
+    Clone the example mod, build it, and see a command reach the host.
+  </Card>
+  <Card title="Choose a primitive" href="/docs/modding/primitives">
+    Command, state, event or stream: which one fits what you want to share.
+  </Card>
+  <Card title="API reference" href="/docs/reference">
+    Every public type and member, with the version it needs.
+  </Card>
+  <Card title="Before you publish" href="/docs/modding/checklist">
+    The checks to run before you share your mod with players.
+  </Card>
+</Cards>

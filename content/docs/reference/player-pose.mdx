@@ -1,0 +1,29 @@
+---
+title: PlayerPose
+api: PlayerPose
+members:
+  PlayerId: "The player it describes."
+---
+
+Read it with [`TryGetPlayerPose`](/docs/reference/multiplayer-api/try-get-player-pose).
+
+## Example
+
+```csharp
+// The closest other climber, on the game thread.
+var me = MultiplayerApi.LocalPlayer;
+if (!MultiplayerApi.TryGetPlayerPose(me.Id, out var mine)) return;
+
+MultiplayerPlayer closest = default;
+float best = float.MaxValue;
+foreach (var player in MultiplayerApi.Players)
+{
+    if (player.IsLocal) continue;
+    if (!MultiplayerApi.TryGetPlayerPose(player.Id, out var pose))
+        continue;
+    float distance = Vector3.Distance(mine.Position, pose.Position);
+    if (distance < best) (closest, best) = (player, distance);
+}
+```
+
+`Vector3` is `System.Numerics.Vector3`, not Unity's.

@@ -1,0 +1,28 @@
+---
+title: Settings
+description: The CairnMP settings page, and the file behind it.
+---
+
+## In the game
+
+Open the game's settings and go to the **CairnMP** page. It holds the [shortcut style](/docs/players/controls) for the controller, the [voice](/docs/players/voice) settings, and the list of shortcuts of the style you chose.
+
+## MelonPreferences.cfg
+
+Every CairnMP setting is also saved in `UserData/MelonPreferences.cfg`, in your Cairn folder. Close the game before you edit it.
+
+| Section | Entry | Default | What it sets |
+| --- | --- | --- | --- |
+| `Player` | `Name` | `Player` | The name others see when Steam does not give one. |
+| `Room` | `MaxPlayers` | `8` | The lobby size you host with. |
+| `Keybinds` | `ConnectKey` | `F5` | Opens the multiplayer panel. |
+| `Keybinds` | `DisconnectKey` | `F6` | Disconnects. |
+| `CairnMP.Controller` | `RadialMenu` | `true` | `true` for the radial menu, `false` for button combos. |
+| `CairnMP.Voice` | `Mode` | `0` | `0` voice activation, `1` push to talk, `2` muted. |
+| `CairnMP.Voice` | `PushToTalkKey` | `V` | The push-to-talk key. |
+| `CairnMP.Voice` | `ThresholdDb` | `-40` | The voice-activation threshold, in decibels. |
+| `CairnMP.Voice` | `Volume` | `1` | The volume of the other climbers. |
+| `CairnMP.Voice` | `EnhanceMicrophone` | `true` | Cleans up your microphone's sound. |
+| `Debug` | `VerboseLogging` | `false` | Writes more detail in the logs, for a bug report. |
+
+The `Debug` section has more entries for developers. Leave them off.

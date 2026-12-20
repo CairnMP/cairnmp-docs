@@ -1,0 +1,17 @@
+---
+title: SendTo
+api: HostCommandContext.SendTo
+runs: host
+---
+
+## Example
+
+```csharp
+context.SendTo(hint, context.Sender.Id, "The top hold is loose.");
+context.SendTo(regroup, teamIds, new Regroup { Camp = "Arch" });
+```
+
+## Notes
+
+A player who is not in the session, or does not have the extension, is
+skipped.

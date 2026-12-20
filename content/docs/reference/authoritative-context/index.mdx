@@ -1,0 +1,24 @@
+---
+title: AuthoritativeContext
+api: AuthoritativeContext
+---
+
+What [`Commit`](/docs/reference/multiplayer-extension/commit) gives your
+callback on the host. It stages effects like
+[`HostCommandContext`](/docs/reference/host-command-context), without a sender
+or a request.
+
+## Example
+
+```csharp
+// On the host, when its own timer runs out: no player asked for it.
+var result = extension.Commit(context =>
+{
+    context.Set(round, round.Get() + 1);
+    foreach (var player in MultiplayerApi.Players)
+        context.RemoveForPlayer(lap, player.Id);
+    context.Broadcast(roundStarted, round.Get() + 1);
+});
+
+if (!result.Committed) LoggerInstance.Warning(result.Reason);
+```

@@ -1,0 +1,17 @@
+---
+title: SetForPlayer
+api: HostCommandContext.SetForPlayer
+runs: host
+---
+
+## Example
+
+```csharp
+context.SetForPlayer(ready, context.Sender.Id, true);
+```
+
+## Notes
+
+Player-scoped values are read with
+[`GetForPlayer`](/docs/reference/replicated-state/get-for-player) and listed in
+[`PlayerValues`](/docs/reference/replicated-state/player-values).

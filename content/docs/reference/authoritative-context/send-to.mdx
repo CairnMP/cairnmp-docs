@@ -1,0 +1,14 @@
+---
+title: SendTo
+api: AuthoritativeContext.SendTo
+runs: host
+---
+
+## Example
+
+```csharp
+extension.Commit(context =>
+    context.SendTo(hint, playerId, "Head for the arch."));
+```
+
+Works as [`HostCommandContext.SendTo`](/docs/reference/host-command-context/send-to).

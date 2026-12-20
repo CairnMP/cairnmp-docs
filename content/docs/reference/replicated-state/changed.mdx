@@ -1,0 +1,19 @@
+---
+title: Changed
+api: ReplicatedState.Changed
+runs: shared
+---
+
+## Example
+
+```csharp
+score.Changed += change =>
+{
+    if (change.ScopePlayerId == 0) scoreboard.Show(change.Value);
+};
+```
+
+## Notes
+
+`ScopePlayerId` is `0` for the global value. An exception in your handler is
+logged and does not count toward the circuit breaker.

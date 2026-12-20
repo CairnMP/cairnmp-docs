@@ -1,0 +1,17 @@
+---
+title: SendAsync
+api: MultiplayerCommand.SendAsync
+runs: shared
+---
+
+## Example
+
+```csharp
+var result = await addScore.SendAsync(2);
+LoggerInstance.Msg(result.Status.ToString());
+```
+
+## Notes
+
+Code after an `await` may resume off the game thread: do not touch Cairn or
+Unity there. See [stay on the game thread](/docs/modding/game-thread).

@@ -1,0 +1,23 @@
+---
+title: ExtensionRequirement
+api: ExtensionRequirement
+members:
+  Optional: "Players may join without your mod, or with an incompatible version: the extension is off for them."
+  Required: "The host refuses a player who does not have a compatible version."
+---
+
+See [compatibility](/docs/modding/extensions#compatibility) for every case.
+
+## Example
+
+```csharp
+// Players without this mod cannot join:
+// the race needs it on every game.
+var extension = MultiplayerApi.RegisterExtension(
+    new ExtensionRegistration("com.yourname.race", new Version(2, 0, 0))
+    {
+        DisplayName = "Boulder Race",
+        Requirement = ExtensionRequirement.Required,
+        MinimumPeerVersion = new Version(2, 0),
+    });
+```

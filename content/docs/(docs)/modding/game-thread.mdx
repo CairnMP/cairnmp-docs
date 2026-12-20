@@ -1,0 +1,41 @@
+---
+title: Stay on the game thread
+description: Where your callbacks run, and why code after an await can crash the game.
+---
+
+CairnMP calls command handlers, `Changed`, `Received` and the `MultiplayerApi`
+session events on the game thread. You may touch Cairn and Unity objects there.
+
+The callback of `Send` <Since v={2} /> runs on the game thread too.
+
+## Awaiting SendAsync
+
+An `await` on `SendAsync` is different. MelonLoader does not provide a Unity
+`SynchronizationContext`, so the code after `await` can resume on a worker
+thread.
+
+<Callout type="error" title="Never touch the game after an await">
+  Touching a Unity object from a worker thread can crash the game natively.
+  Logging from a worker thread is safe. Anything that touches the game is not.
+</Callout>
+
+Prefer `Send` with a callback. If you need the task, keep it and read it from
+your `OnUpdate`:
+
+```csharp
+private Task<CommandResult> _pending;
+
+public void RequestPoint() => _pending ??= addScore.SendAsync(1);
+
+public override void OnUpdate()
+{
+    if (_pending is not { IsCompleted: true }) return;
+    var result = _pending.Result;
+    _pending = null;
+    if (!result.Committed)
+        LoggerInstance.Warning($"Rejected: {result.Reason}");
+}
+```
+
+This is also the only way to read a command's answer with API 1, which has no
+`Send` callback.

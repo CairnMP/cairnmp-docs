@@ -1,0 +1,24 @@
+---
+title: Commit
+api: MultiplayerExtension.Commit
+runs: host
+---
+
+## Example
+
+```csharp
+if (MultiplayerApi.IsHost)
+{
+    var result = extension.Commit(context =>
+    {
+        context.Set(round, 2);
+        context.Broadcast(roundStarted, 2);
+    });
+}
+```
+
+## Notes
+
+Off the host, it returns `Unavailable` without running your callback. The
+effects are published together or not at all. See
+[transactions](/docs/modding/transactions).

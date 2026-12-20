@@ -1,0 +1,33 @@
+---
+title: Choose a primitive
+description: Command, state, event or stream, depending on who decides and who must remember.
+---
+
+| Primitive | Use it when… | Who can send | Replayed to late joiners? |
+| --- | --- | --- | ---: |
+| [Command](/docs/modding/commands) | A player asks the host to validate and apply an intention. | Any player, to the host | No |
+| [State](/docs/modding/state) | A current value must stay true, including for players who join later. | The host | Yes |
+| [Owned state](/docs/modding/owned-state) <Since v={2} /> | Each player keeps a value of their own, such as a status, that the host checks. | Each player, for themselves | Yes |
+| [Event](/docs/modding/events) | Peers need a one-off notification, sound or effect. | The host | No |
+| [Stream](/docs/modding/streams) <Since v={2} /> | Every player sends a value many times a second, such as a position. | Any player, relayed by the host | No |
+
+A typical feature uses several of them together: a command asks for a change,
+its handler sets state that late joiners need and broadcasts an event for the
+effect of the moment.
+
+## Identifiers
+
+Command, state, owned state, event and stream IDs follow the
+[extension ID rules](/docs/modding/extensions), from 1 to 64 characters, and
+must be unique within the extension. Registering the same ID twice throws.
+
+Register them all at startup, right after `RegisterExtension`: every peer must
+know the same contracts.
+
+```csharp
+var score = extension.RegisterState<int>("score");
+var scored = extension.RegisterEvent<int>("scored");
+var addScore = extension.RegisterCommand<int>(
+    "add-score", HandleAddScore);
+var cursor = extension.RegisterStream<CursorPosition>("cursor");
+```

@@ -1,0 +1,103 @@
+---
+title: Training room
+description: /gym turns the rope and piton sharing off while a player trains, and shows the others who is training.
+status: API 2
+---
+
+A player types `/gym` to start training on their own: CairnMP stops tying them
+to the rope, holding their deaths and sharing their pitons. The others see
+*training* next to their name. `/gym` again brings everything back.
+
+| What it shows | Where |
+| --- | --- |
+| Turning CairnMP functions off for the local player | [`RequestContext`](/docs/reference/multiplayer-extension/request-context) with a [`SessionContext`](/docs/reference/session-context) |
+| Telling the others | `training`, an [owned state](/docs/modding/owned-state) |
+| A chat command and a line on screen | `/gym`, [`ShowMessage`](/docs/reference/multiplayer-extension/show-message) |
+
+```csharp title="TrainingRoom.cs"
+using System;
+using CairnMultiplayer.Api;
+
+internal static class TrainingRoom
+{
+    private static MultiplayerExtension _extension;
+    private static OwnedState<bool> _training;
+    private static IDisposable _context;
+
+    internal static void Register()
+    {
+        _extension = MultiplayerApi.RegisterExtension(
+            new ExtensionRegistration(
+                "com.yourname.training", new Version(1, 0, 0))
+            {
+                DisplayName = "Training Room",
+            });
+
+        _training = _extension.RegisterOwnedState<bool>("training");
+        _training.Changed += change =>
+        {
+            bool known = MultiplayerApi.TryGetPlayer(
+                change.ScopePlayerId, out var player);
+            if (change.Removed || !known || player.IsLocal) return;
+            _extension.AddChatLine($"{player.Name} is training.");
+        };
+        MultiplayerApi.SessionReady += () =>
+        {
+            // A context outlives the session: tell the new lobby we
+            // are still training.
+            if (_context != null) _training.SetMine(true);
+        };
+    }
+
+    internal static void AddChatCommand()
+    {
+        _extension.RegisterChatCommand(
+            "gym", "/gym", "Starts or stops training on your own.",
+            _ => Toggle());
+    }
+
+    private static void Toggle()
+    {
+        if (_context == null)
+        {
+            _context = _extension.RequestContext(new SessionContext
+            {
+                RopeLinking = false,
+                HeldDeaths = false,
+                PitonSync = false,
+            });
+            if (MultiplayerApi.IsSessionReady) _training.SetMine(true);
+            _extension.ShowMessage("gym",
+                "Training: the rope and piton sharing are off.", 4f);
+        }
+        else
+        {
+            _context.Dispose();
+            _context = null;
+            if (MultiplayerApi.IsSessionReady) _training.RemoveMine();
+            _extension.ShowMessage("gym", "Training over.", 3f);
+        }
+    }
+}
+```
+
+```csharp title="TrainingRoomMod.cs"
+public sealed class TrainingRoomMod : MelonMod
+{
+    public override void OnInitializeMelon() => TrainingRoom.Register();
+    public override void OnLateInitializeMelon() =>
+        TrainingRoom.AddChatCommand();
+}
+```
+
+## Why it is built this way
+
+- **A context only changes your own game.** The owned state is what tells the
+  other players, and each game shows it as it likes.
+- **The context holds from one session to the next**, until you dispose it. The
+  mod tells each new lobby on `SessionReady`.
+- **The rope's own safety stays on.** With `RopeLinking` off, the rope control
+  does nothing, but a climber who leaves or dies is still untied.
+- **Pitons placed while training stay yours until it ends.** Those still on the
+  wall when the context is disposed reach the lobby then, so take them off
+  before you type `/gym` again.

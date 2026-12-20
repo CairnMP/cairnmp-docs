@@ -1,0 +1,68 @@
+---
+title: Reference CairnMP
+description: Add the API to your project, and decide whether your mod needs CairnMP to run.
+---
+
+The API ships inside `CairnMultiplayerMod.dll`, in the game's `Mods` folder once
+CairnMP is installed. Reference it without copying it into your build output,
+next to MelonLoader:
+
+```xml title="YourMod.csproj"
+<ItemGroup>
+  <Reference Include="CairnMultiplayerMod">
+    <HintPath>$(CairnDir)/Mods/CairnMultiplayerMod.dll</HintPath>
+    <Private>false</Private>
+  </Reference>
+  <Reference Include="MelonLoader">
+    <HintPath>$(CairnDir)/MelonLoader/net6/MelonLoader.dll</HintPath>
+    <Private>false</Private>
+  </Reference>
+</ItemGroup>
+```
+
+Target `net6.0`: MelonLoader hosts mods in .NET 6.
+
+<Callout type="warn">
+  Never ship `CairnMultiplayerMod.dll` or `CairnMultiplayerShared.dll` with your
+  mod. Players get them from CairnMP.
+</Callout>
+
+## Optional or required dependency
+
+If your mod must also run without CairnMP, keep every `CairnMultiplayer.Api`
+reference in a separate class, and call it from a method that catches the
+missing assembly:
+
+```csharp title="YourMod.cs"
+[assembly: MelonOptionalDependencies("CairnMultiplayerMod")]
+
+public override void OnInitializeMelon()
+{
+    try
+    {
+        MultiplayerIntegration.Register();
+    }
+    catch (FileNotFoundException)
+    {
+        LoggerInstance.Msg("CairnMP not installed: solo only.");
+    }
+}
+
+internal static class MultiplayerIntegration
+{
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    internal static void Register()
+    {
+        // Every CairnMultiplayer.Api call lives here.
+    }
+}
+```
+
+The runtime resolves `CairnMultiplayerMod` when it first compiles
+`MultiplayerIntegration.Register`. Without CairnMP, that call throws, and your
+mod keeps running solo. `NoInlining` stops the JIT from compiling the API calls
+into `OnInitializeMelon`, outside the `try`.
+
+If your mod is useless without multiplayer, use
+`[assembly: MelonAdditionalDependencies("CairnMultiplayerMod")]` instead, and
+let MelonLoader refuse to load it when CairnMP is missing.

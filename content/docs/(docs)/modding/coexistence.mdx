@@ -1,0 +1,51 @@
+---
+title: Live alongside CairnMP
+description: CairnMP patches Cairn too. How to keep two mods from fighting over the same game objects.
+---
+
+## Harmony
+
+Every CairnMP patch is listed, with its uninstall path, in
+[`GamePatchRegistry.cs`](https://github.com/CairnMP/cairnmp-mod/blob/develop/CairnMultiplayerMod/Internal/Game/GamePatchRegistry.cs).
+Some prefixes skip Cairn's method. Those a climbing, editor or menu mod is most
+likely to meet:
+
+- every climber's walking and reaching methods on `WalkingPawnController` and
+  `ClimbingV2PawnController`, while the local climber braces to hold a falling
+  Rope Team partner;
+- `PauseMenu` and the `TimeManager` pause requests, while Cairn's pause menu is
+  open during a session, so the game keeps running for everyone;
+- the revive prompt of `NetplayRemotePlayerInteractionProvider`, always:
+  CairnMP's remote climbers use Cairn's netplay climber.
+
+`MainMenuModeSelectElement.GetButtons` gets a postfix that adds the Multiplayer
+button after Story. A postfix on the same methods is the safest choice. If your
+mod must skip one of them too, test it in a session.
+
+## Main menu
+
+Add your button the way CairnMP does: a postfix on
+`MainMenuModeSelectElement.GetButtons` that appends to the result. Do not rely
+on button positions: CairnMP inserts its own. While the Multiplayer panel is
+open, CairnMP hides the mode-select container, your button included.
+
+## Climbers
+
+CairnMP's remote climbers are named `MP_Ghost_<id>_<name>`. Their body carries
+the colliders Cairn's prompts use. Skip them in your raycasts and object
+searches. The local player is always
+`PawnManager.Instance.MCGameObject`.
+
+## Input
+
+CairnMP sets `InputManager.disabledInputs` while its chat is open or the
+controller's `View/Share` modifier is held, and restores it afterwards. `F10`
+releases it outright.
+
+## Keys
+
+CairnMP's keyboard shortcuts are listed in
+[`ShortcutGuide.cs`](https://github.com/CairnMP/cairnmp-mod/blob/develop/CairnMultiplayerMod/Internal/Game/ShortcutGuide.cs).
+`F5`, `F6` and the push-to-talk key are configurable. During a session, a left
+click in a free camera such as the eagle view places a ping. Give your own
+actions configurable keys.

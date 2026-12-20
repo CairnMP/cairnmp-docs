@@ -1,0 +1,16 @@
+---
+title: TryGetForPlayer
+api: ReplicatedState.TryGetForPlayer
+runs: shared
+---
+
+## Example
+
+```csharp
+if (lap.TryGetForPlayer(playerId, out var laps))
+    ShowLaps(playerId, laps);
+```
+
+## Notes
+
+Player `0` reads the global value, as [`TryGet`](/docs/reference/replicated-state/try-get) does.

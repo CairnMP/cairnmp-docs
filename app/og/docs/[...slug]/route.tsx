@@ -1,4 +1,4 @@
-import { source } from '@/lib/source';
+import { pageDescription, source } from '@/lib/source';
 import { notFound } from 'next/navigation';
 import { generateOGImage } from 'fumadocs-ui/og';
 import { appName, getPageImageUrl } from '@/lib/shared';
@@ -12,7 +12,7 @@ export async function GET(_req: Request, { params }: RouteContext<'/og/docs/[...
 
   return generateOGImage({
     title: page.data.title,
-    description: page.data.description,
+    description: pageDescription(page),
     site: appName,
   });
 }

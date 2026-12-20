@@ -1,0 +1,108 @@
+---
+title: Add a built-in feature
+description: A multiplayer feature of CairnMP itself is one file, found by a source generator.
+---
+
+<Callout title="Writing your own mod?">
+  This page is about features inside CairnMP. A separate mod uses the public
+  [modding API](/docs/modding) instead, which needs no change to CairnMP.
+</Callout>
+
+A multiplayer feature is a single file in `CairnMultiplayerMod/Features/`. It
+declares its network messages, per-frame work, and cleanup. A source generator
+discovers it automatically: there is no packet-ID registry or central wiring to
+edit.
+
+## A complete feature
+
+Save this as `CairnMultiplayerMod/Features/WaveFeature.cs`. Pressing **H**
+displays `<name> waves!` for three seconds on every other player's screen.
+
+```csharp title="CairnMultiplayerMod/Features/WaveFeature.cs"
+using System.IO;
+using CairnMultiplayer.Shared;
+using CairnMultiplayerMod.Framework;
+using CairnMultiplayerMod.GameApi;
+
+namespace CairnMultiplayerMod.Features;
+
+internal sealed class WaveSent : IPacket
+{
+    public string FromName = "";
+
+    public void Serialize(BinaryWriter writer) =>
+        PacketCodec.WriteString(writer, FromName);
+
+    public void Deserialize(BinaryReader reader) =>
+        FromName = PacketCodec.ReadString(reader);
+}
+
+internal sealed class WaveFeature : MultiplayerFeature
+{
+    public override string Id => "wave";
+
+    private const float BannerSeconds = 3f;
+    private Broadcast<WaveSent> _wave;
+
+    protected internal override void OnRegister(FeatureBuilder feature)
+    {
+        _wave = feature.Broadcast<WaveSent>("sent", ShowWave);
+        feature.EveryFrame(TickInput, FeaturePhase.Always);
+        feature.OnSessionEnded(() => Game.Hud.HideMessage("wave"));
+    }
+
+    private void TickInput()
+    {
+        if (KeyboardCaptured || !Game.Input.WasKeyPressed(GameKey.H))
+            return;
+
+        var message = new WaveSent { FromName = LocalPlayerName };
+        ShowWave(LocalPlayerId, message);
+        _wave.Send(message);
+    }
+
+    private void ShowWave(int fromPlayerId, WaveSent wave)
+    {
+        Game.Hud.ShowMessage(
+            "wave", $"{wave.FromName} waves!", BannerSeconds);
+    }
+}
+```
+
+The feature class is `internal sealed`, top-level, non-generic, and has a
+parameterless constructor. Its packet classes live in the same file and
+serialize their fields in the same order both ways.
+
+<Callout type="warn" title="Ids are wire identifiers">
+  A feature's `Id` and its channel names identify its messages on the network.
+  Renaming them breaks compatibility with players on another version.
+</Callout>
+
+## Choose a channel
+
+| Channel | Use it for | Example |
+| --- | --- | --- |
+| `Broadcast<T>` | A transient message any player may send | Chat or pings |
+| `HostState<T>` | Host-owned state replayed to late joiners | Weather or time |
+| `HostCommand<T>` | A client request the host validates | Sleep or appearance changes |
+| `HostEvent<T>` | A transient result emitted only by the host | Item delivery results |
+| `PerPlayerState<T>` | Host-owned state keyed by player | Appearance |
+| `Stream<T>` | Rate-limited transient updates | Finger poses |
+
+Use `HostState<T>` whenever a late joiner must learn a value that is still true.
+A broadcast disappears once sent.
+
+## Choose a phase
+
+| Phase | Runs | Appropriate work |
+| --- | --- | --- |
+| `FeaturePhase.Always` | Menus, bivouacs, and gameplay | Input and HUD |
+| `FeaturePhase.Gameplay` | Active gameplay synchronization only | World interaction |
+
+Features use `GameApi` for Cairn operations and `FeatureBuilder` for
+networking. Unity, IL2CPP, Steamworks, MelonLoader and Harmony remain under
+`Internal`; diagnostic `CMP003` rejects feature code that crosses this boundary.
+
+Feature exceptions are logged and isolated, so one feature cannot stop the
+update loop or unrelated features. For a real implementation, read
+[`PingFeature.cs`](https://github.com/CairnMP/cairnmp-mod/blob/develop/CairnMultiplayerMod/Features/PingFeature.cs).

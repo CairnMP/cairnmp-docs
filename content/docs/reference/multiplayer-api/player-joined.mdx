@@ -1,0 +1,15 @@
+---
+title: PlayerJoined
+api: MultiplayerApi.PlayerJoined
+runs: shared
+---
+
+## Example
+
+```csharp
+MultiplayerApi.PlayerJoined += player =>
+{
+    if (extension.IsEnabledForPlayer(player.Id))
+        extension.AddChatLine($"{player.Name} can play the race.");
+};
+```

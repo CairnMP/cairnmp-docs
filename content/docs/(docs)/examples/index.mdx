@@ -1,0 +1,30 @@
+---
+title: Examples
+description: Complete mods and short recipes, to copy and make your own.
+---
+
+## Complete mod
+
+<Cards>
+  <Card title="Team cheers" href="/docs/examples/team-cheers">
+    Players press a key to cheer; the host checks and counts every cheer. Shows
+    registration, a validated command, global and per-player state, an event, a
+    host-initiated update, and a mod that still runs without CairnMP.
+  </Card>
+</Cards>
+
+Its code lives in the
+[cairnmp-mod-example](https://github.com/CairnMP/cairnmp-mod-example)
+repository, under the MIT license: copy what you need. The
+[quick start](/docs/modding/quick-start) explains how to build and run it.
+
+## Recipes
+
+Each recipe is one class you can drop into a mod, with the lines of the
+`MelonMod` that call it. They need [API 2](/docs/modding/versions).
+
+<Cards>
+  <Card title="Ready check" href="/docs/examples/ready-check" description="/ready in the chat; the host starts a countdown once everyone is ready. Owned state, an event, chat and screen." />
+  <Card title="Race to the arch" href="/docs/examples/arch-race" description="The host lines everyone up, watches their poses, and names the first at the finish. Commands, state, poses and teleports." />
+  <Card title="Training room" href="/docs/examples/training-room" description="/gym turns the rope and piton sharing off while a player trains, and shows the others who is training." />
+</Cards>

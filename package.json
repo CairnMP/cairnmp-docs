@@ -7,16 +7,20 @@
     "dev": "next dev",
     "start": "next start",
     "types:check": "next typegen && tsc --noEmit",
-    "lint": "eslint"
+    "lint": "eslint",
+    "api:sync": "node scripts/sync-api.mjs",
+    "api:check": "node scripts/sync-api.mjs --check"
   },
   "dependencies": {
     "cn": "^0.5.2",
     "fumadocs-core": "17.0.2",
     "fumadocs-mdx": "16.1.5",
     "fumadocs-ui": "17.0.2",
+    "lucide-react": "^1.94.0",
     "next": "16.5.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
@@ -24,11 +28,11 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "postcss": "^8.5.34",
-    "tailwindcss": "^4.3.5",
-    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "@typescript/native": "npm:typescript@^7.1.2",
     "eslint": "^9.39.4",
-    "eslint-config-next": "16.5.0"
+    "eslint-config-next": "16.5.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   }
 }

@@ -1,0 +1,32 @@
+---
+title: RequestContext
+api: MultiplayerExtension.RequestContext
+runs: local
+gameThread: true
+---
+
+## Example
+
+```csharp
+private IDisposable _gymContext;
+
+private void EnterGym() =>
+    _gymContext = extension.RequestContext(new SessionContext
+    {
+        RopeLinking = false,
+        HeldDeaths = false,
+        PitonSync = false,
+    });
+
+private void LeaveGym()
+{
+    _gymContext?.Dispose();
+    _gymContext = null;
+}
+```
+
+## Notes
+
+A context holds until you dispose it, from one session to the next, and changes
+the local player's game only. See
+[run an activity of your own](/docs/modding/activities).

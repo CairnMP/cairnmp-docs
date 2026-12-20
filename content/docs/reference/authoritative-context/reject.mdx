@@ -1,0 +1,14 @@
+---
+title: Reject
+api: AuthoritativeContext.Reject
+runs: host
+---
+
+## Example
+
+```csharp
+extension.Commit(context =>
+    context.Reject("The round is already running."));
+```
+
+Works as [`HostCommandContext.Reject`](/docs/reference/host-command-context/reject).

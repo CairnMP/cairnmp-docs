@@ -1,0 +1,18 @@
+---
+title: TryOpenLobbyPanel
+api: MultiplayerApi.TryOpenLobbyPanel
+runs: local
+---
+
+## Example
+
+A main-menu button of your own that opens CairnMP's panel:
+
+```csharp
+private void OnPlayTogetherClicked()
+{
+    if (!MultiplayerApi.TryOpenLobbyPanel())
+        LoggerInstance.Msg(
+            "The lobby panel opens from the main menu only.");
+}
+```

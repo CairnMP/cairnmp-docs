@@ -1,0 +1,22 @@
+---
+title: IsConnected
+api: MultiplayerApi.IsConnected
+runs: shared
+---
+
+## Example
+
+```csharp
+if (!MultiplayerApi.IsConnected)
+{
+    StartSoloRound();
+    return;
+}
+```
+
+## Notes
+
+True from the moment the local player is in a CairnMP session, before the host
+has admitted them. Wait for
+[`IsSessionReady`](/docs/reference/multiplayer-api/is-session-ready) before you
+send commands.

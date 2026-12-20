@@ -1,0 +1,22 @@
+---
+title: LobbyInfo
+api: LobbyInfo
+members:
+  Mode: "The game mode."
+  World: "The destination."
+  MaxPlayers: "The lobby size."
+---
+
+Read it with [`TryGetLobby`](/docs/reference/multiplayer-api/try-get-lobby).
+
+## Example
+
+```csharp
+if (MultiplayerApi.TryGetLobby(out var lobby))
+{
+    // Shown to the local player only: never send the code anywhere.
+    string text =
+        $"{lobby.ModeName} · {lobby.World} · code {lobby.RoomCode}";
+    extension.ShowMessage("lobby", text, 6f);
+}
+```

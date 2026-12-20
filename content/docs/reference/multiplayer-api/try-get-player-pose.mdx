@@ -1,0 +1,23 @@
+---
+title: TryGetPlayerPose
+api: MultiplayerApi.TryGetPlayerPose
+runs: shared
+gameThread: true
+---
+
+## Example
+
+```csharp
+if (MultiplayerApi.TryGetPlayerPose(playerId, out var pose)
+    && pose.FromBody)
+{
+    FollowCamera(pose.Position, pose.YawDegrees);
+}
+```
+
+## Notes
+
+It reads any player who is in game, the local one included. When
+`pose.FromBody` is true, the position follows their body as your game draws it
+this frame, smooth enough for a camera to follow. See
+[`PlayerPose`](/docs/reference/player-pose).

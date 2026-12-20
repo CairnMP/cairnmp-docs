@@ -1,0 +1,20 @@
+---
+title: Version
+api: MultiplayerApi.Version
+runs: shared
+---
+
+## Example
+
+```csharp
+LoggerInstance.Msg(
+    $"Built against API {MultiplayerApi.Version}, " +
+    $"running on API {MultiplayerApi.InstalledVersion}.");
+```
+
+## Notes
+
+`Version` is a constant: the compiler copies it into your mod, so your code sees
+the version it was compiled against, not the one installed. Read
+[`InstalledVersion`](/docs/reference/multiplayer-api/installed-version) at run
+time. See [API versions](/docs/modding/versions).

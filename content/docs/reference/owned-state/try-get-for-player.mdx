@@ -1,0 +1,12 @@
+---
+title: TryGetForPlayer
+api: OwnedState.TryGetForPlayer
+runs: shared
+---
+
+## Example
+
+```csharp
+if (status.TryGetForPlayer(playerId, out var value))
+    RefreshCard(playerId, value);
+```

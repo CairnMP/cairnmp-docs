@@ -1,0 +1,61 @@
+---
+title: Architecture
+description: How CairnMP's layers depend on each other, and what enforces it.
+---
+
+CairnMP is a host-authoritative mod for *Cairn*. It runs through MelonLoader on
+the game's IL2CPP build and connects players over the Steam relay. The lobby
+owner is authoritative; there is no dedicated server.
+
+Dependencies point inwards: features know only the framework and a safe game
+API, engine details stay under `Internal`, and `Bootstrap` wires everything.
+
+## Repository map
+
+| Path | Role |
+| --- | --- |
+| `CairnMultiplayerMod/Features/` | One-file multiplayer features |
+| `CairnMultiplayerMod/Framework/` | Feature lifecycle, `FeatureBuilder`, typed channels |
+| `CairnMultiplayerMod/GameApi/` | Safe interfaces features use to reach the game |
+| `CairnMultiplayerMod/Api/` | The public `CairnMultiplayer.Api` for other mods |
+| `CairnMultiplayerMod/Bootstrap/` | Composition root and lifecycle |
+| `CairnMultiplayerMod/Internal/Game/` | Cairn, Unity and IL2CPP integration, Harmony patches |
+| `CairnMultiplayerMod/Internal/Networking/` | Steam lobby, transport, packet dispatch, host authority |
+| `CairnMultiplayerShared/` | Packets, protocol, validation and codecs, with no game references |
+| `CairnMultiplayerMod.Generators/` | The feature registry generator and the `CMP00x` analyzers |
+| `CairnMultiplayer.Tests/` | Portable tests: protocol, architecture, generator, authority |
+
+## Layer rules
+
+| Layer | May depend on | Must not depend on |
+| --- | --- | --- |
+| `Features/` | `Framework`, `GameApi`, `CairnMultiplayer.Shared` | `Internal`, `Bootstrap`, the public API, Unity, IL2CPP, MelonLoader, Harmony, Steamworks |
+| `GameApi/` | The base library, `CairnMultiplayer.Shared` | Engine code, `Internal` |
+| `Framework/` | `GameApi`, the public API, `Internal.Extensions`, `Internal.Networking`, Shared | `Bootstrap` |
+| `Api/` (public) | `Internal.Extensions`, Shared | Any engine code |
+| `Internal/Networking/` | Shared, diagnostics, extensions, Steamworks and IL2CPP interop | `Internal.Game`, `Internal.UI`, `Framework`, `GameApi`, Unity |
+| `CairnMultiplayerShared/` | The base library only | Any game, Unity or loader reference |
+| `Bootstrap/` | Everything | — |
+
+Everything under `Internal` is `internal`: no public types.
+
+## What enforces it
+
+| Check | Where |
+| --- | --- |
+| `CMP001`: a feature needs a parameterless, non-generic constructor | The feature registry generator |
+| `CMP002`: a feature must be a top-level class | The feature registry generator |
+| `CMP003`: a feature references a forbidden namespace | An analyzer, on every mod build |
+| Layer, privacy and patch-lifecycle rules | `ArchitectureBoundaryTests`, in the portable tests |
+
+The architecture tests also pin some gameplay decisions, by asserting on source
+text. When one fails, the change is touching a design decision: discuss it in
+an issue before changing the assertion.
+
+## Untrusted input
+
+Every peer and every payload is untrusted: a modified client can send anything.
+A client asks, and the host checks the sender, its role, the session state and
+the values before it applies the result and broadcasts it. Packets are
+validated and bounded before use, and anything a peer can trigger repeatedly is
+rate-limited per peer.

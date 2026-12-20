@@ -1,0 +1,18 @@
+---
+title: LocalPlayer
+api: MultiplayerApi.LocalPlayer
+runs: shared
+---
+
+## Example
+
+```csharp
+var me = MultiplayerApi.LocalPlayer;
+int myLaps = lap.GetForPlayer(me.Id, fallback: 0);
+extension.ShowMessage("laps", $"{me.Name}: {myLaps} laps", 3f);
+```
+
+## Notes
+
+`LocalPlayer.Id` is a CairnMP player ID, valid for the current session only. It
+is not a Steam ID: CairnMP never exposes Steam IDs to mods.

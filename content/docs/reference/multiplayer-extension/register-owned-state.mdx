@@ -1,0 +1,18 @@
+---
+title: RegisterOwnedState
+api: MultiplayerExtension.RegisterOwnedState
+runs: shared
+---
+
+## Example
+
+```csharp
+var status = extension.RegisterOwnedState<GymStatus>("status",
+    (sender, value) =>
+        value.Note?.Length > 80 ? "Note too long." : null);
+```
+
+## Notes
+
+The check runs on the host, on the game thread. Without one, the host stores
+any value that decodes. See [owned state](/docs/modding/owned-state).

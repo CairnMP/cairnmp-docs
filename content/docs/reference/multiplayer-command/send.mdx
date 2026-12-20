@@ -1,0 +1,20 @@
+---
+title: Send
+api: MultiplayerCommand.Send
+runs: shared
+---
+
+## Example
+
+```csharp
+addScore.Send(2, result =>
+{
+    if (!result.Committed) extension.AddChatLine(result.Reason);
+});
+```
+
+## Notes
+
+The callback runs on the game thread, where touching Cairn and Unity is safe.
+Prefer it to [`SendAsync`](/docs/reference/multiplayer-command/send-async)
+whenever the answer touches the game.

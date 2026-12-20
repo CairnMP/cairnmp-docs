@@ -1,0 +1,31 @@
+---
+title: "HostCommandContext<TRequest>"
+api: HostCommandContext
+---
+
+What a command handler receives on the host: who sent the command, what they
+asked, and the methods that stage its effects. Nothing is published until the
+handler returns; a rejection or an exception cancels every staged effect. See
+[transactions](/docs/modding/transactions).
+
+## Example
+
+```csharp
+var claim = extension.RegisterCommand<string>("claim-hold", context =>
+{
+    string hold = context.Request?.Trim();
+    if (string.IsNullOrEmpty(hold) || hold.Length > 32)
+    {
+        context.Reject("Name the hold in 1 to 32 characters.");
+        return;
+    }
+    if (claimed.PlayerValues.Values.Contains(hold))
+    {
+        context.Reject("Someone already claimed that hold.");
+        return;
+    }
+
+    context.SetForPlayer(claimed, context.Sender.Id, hold);
+    context.Broadcast(claimedHold, hold);
+});
+```

@@ -1,0 +1,12 @@
+---
+title: TryGetPlayer
+api: MultiplayerApi.TryGetPlayer
+runs: shared
+---
+
+## Example
+
+```csharp
+if (MultiplayerApi.TryGetPlayer(message.SourcePlayerId, out var player))
+    extension.AddChatLine($"{player.Name} scored.");
+```

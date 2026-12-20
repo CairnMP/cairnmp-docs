@@ -1,0 +1,20 @@
+---
+title: TryGetLobby
+api: MultiplayerApi.TryGetLobby
+runs: shared
+---
+
+## Example
+
+```csharp
+if (MultiplayerApi.TryGetLobby(out var lobby)
+    && lobby.Mode == LobbyMode.Race)
+{
+    extension.ShowMessage("mode", $"Race on {lobby.World}: go!", 4f);
+}
+```
+
+## Notes
+
+`LobbyInfo.RoomCode` is the code friends type to join. Show it to the local
+player, and never send it anywhere: anyone who holds it can join.

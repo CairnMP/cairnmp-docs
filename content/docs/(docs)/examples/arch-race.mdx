@@ -1,0 +1,152 @@
+---
+title: Race to the arch
+description: The host lines everyone up, watches their poses, and names the first at the finish.
+status: API 2
+---
+
+A player types `/race`. The host moves every climber to the start line, then
+watches their poses until one of them reaches the arch, and every screen shows
+the winner.
+
+| What it shows | Where |
+| --- | --- |
+| A command the host validates | `start`, [`RegisterCommand`](/docs/reference/multiplayer-extension/register-command) |
+| Moving players from the host | [`TeleportPlayer`](/docs/reference/multiplayer-extension/teleport-player) in [`AfterCommit`](/docs/reference/host-command-context/after-commit) |
+| Reading where players are | [`TryGetPlayerPose`](/docs/reference/multiplayer-api/try-get-player-pose) |
+| A start signal and a result late joiners still see | `go`, an event; `winner`, a [replicated state](/docs/modding/state) |
+
+```csharp title="ArchRace.cs"
+using System;
+using System.Numerics;
+using CairnMultiplayer.Api;
+
+internal static class ArchRace
+{
+    // Example coordinates: read your own from a pose, in game.
+    private static readonly Vector3 StartLine = new(812f, 140f, -305f);
+    private static readonly Vector3 Arch = new(840f, 210f, -290f);
+    private const float FinishRadiusMeters = 3f;
+    private const float SpacingMeters = 1.5f;
+    private const float StartYawDegrees = 90f;
+    private const float CheckIntervalSeconds = 0.2f;
+
+    private static MultiplayerExtension _extension;
+    private static ReplicatedState<int> _winner;
+    private static MultiplayerEvent<int> _go;
+    private static MultiplayerCommand<bool> _start;
+    private static bool _running;
+    private static DateTime _nextCheck;
+
+    internal static void Register()
+    {
+        _extension = MultiplayerApi.RegisterExtension(
+            new ExtensionRegistration(
+                "com.yourname.archrace", new Version(1, 0, 0))
+            {
+                DisplayName = "Arch Race",
+                Requirement = ExtensionRequirement.Required,
+            });
+
+        _winner = _extension.RegisterState<int>("winner");
+        _go = _extension.RegisterEvent<int>("go");
+        _start = _extension.RegisterCommand<bool>("start", HandleStart);
+
+        _go.Received += message => _extension.ShowMessage("race",
+            $"Race to the arch: {message.Payload} climbers, go!", 5f);
+        _winner.Changed += change =>
+        {
+            bool known = MultiplayerApi.TryGetPlayer(
+                change.Value, out var player);
+            if (change.Removed || !known) return;
+            _extension.ShowMessage("race",
+                $"{player.Name} reached the arch first!", 8f);
+        };
+        MultiplayerApi.SessionEnded += () => _running = false;
+    }
+
+    internal static void AddChatCommand()
+    {
+        _extension.RegisterChatCommand(
+            "race", "/race", "Starts a race to the arch.",
+            _ => _start.Send(true, result =>
+            {
+                if (!result.Committed)
+                    _extension.AddChatLine(result.Reason);
+            }));
+    }
+
+    private static void HandleStart(HostCommandContext<bool> context)
+    {
+        if (_running)
+        {
+            context.Reject("A race is already running.");
+            return;
+        }
+
+        context.Remove(_winner);
+        context.Broadcast(_go, MultiplayerApi.Players.Count);
+        context.AfterCommit(() =>
+        {
+            var step = new Vector3(SpacingMeters, 0f, 0f);
+            int lane = 0;
+            foreach (var player in MultiplayerApi.Players)
+            {
+                var spot = StartLine + step * lane++;
+                bool moved = _extension.TeleportPlayer(
+                    player.Id, spot, StartYawDegrees);
+                if (!moved)
+                    _extension.AddChatLine(
+                        $"Could not move {player.Name} to the start.");
+            }
+            _running = true;
+        });
+    }
+
+    /// <summary>
+    /// Called every frame: the host checks the poses five times a
+    /// second.
+    /// </summary>
+    internal static void Update()
+    {
+        if (!_running || !MultiplayerApi.IsHost) return;
+        if (DateTime.UtcNow < _nextCheck) return;
+        _nextCheck = DateTime.UtcNow.AddSeconds(CheckIntervalSeconds);
+
+        foreach (var player in MultiplayerApi.Players)
+        {
+            bool seen = MultiplayerApi.TryGetPlayerPose(
+                player.Id, out var pose);
+            if (!seen || !pose.FromBody) continue;
+            float distance = Vector3.Distance(pose.Position, Arch);
+            if (distance > FinishRadiusMeters) continue;
+
+            _running = false;
+            _extension.Commit(
+                context => context.Set(_winner, player.Id));
+            return;
+        }
+    }
+}
+```
+
+```csharp title="ArchRaceMod.cs"
+public sealed class ArchRaceMod : MelonMod
+{
+    public override void OnInitializeMelon() => ArchRace.Register();
+    public override void OnLateInitializeMelon() =>
+        ArchRace.AddChatCommand();
+    public override void OnUpdate() => ArchRace.Update();
+}
+```
+
+## Why it is built this way
+
+- **The host is the referee.** Every player could check their own position, but
+  only the host's check counts, so two climbers cannot both win.
+- **Teleports wait for the commit.** `AfterCommit` moves the climbers only once
+  the reset of `winner` is published. A climber who is climbing, falling or
+  resting in a bivouac refuses the move, and their game tells them why.
+- **Only poses drawn this frame count.** `FromBody` is false while the host's
+  game does not show a climber, during a load for instance.
+- **`Required`**: everyone in the lobby needs the mod, so nobody races without
+  seeing the result.

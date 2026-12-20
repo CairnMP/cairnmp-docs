@@ -1,0 +1,18 @@
+---
+title: Before you publish
+description: The checks to run before you share your mod with players.
+---
+
+- [ ] The extension ID is yours (not an example's), and the version range
+      matches what you tested.
+- [ ] Every command handler checks its request and rejects bad values.
+- [ ] Game changes happen in `AfterCommit`, `Changed`, `Received` or a `Send`
+      callback, never after an `await`.
+- [ ] Late joiners get what they need from state, not from events.
+- [ ] Your mod loads and plays solo without CairnMP, or declares it as a
+      required dependency.
+- [ ] You tested with two clients: host and client, a late joiner, a player
+      leaving mid-action.
+- [ ] If you need API 2, you check `MultiplayerApi.Version` as described in
+      [API versions](/docs/modding/versions), and your mod page says which
+      CairnMP release it needs.

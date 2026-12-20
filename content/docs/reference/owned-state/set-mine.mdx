@@ -1,0 +1,20 @@
+---
+title: SetMine
+api: OwnedState.SetMine
+runs: shared
+---
+
+## Example
+
+```csharp
+status.SetMine(new GymStatus { Phase = "ready" }, result =>
+{
+    if (!result.Committed) extension.AddChatLine(result.Reason);
+});
+```
+
+## Notes
+
+Each write is a command: it counts toward the command rate limit, and its value
+is limited to 48 KiB once serialized. A `null` value fails locally: clear your
+value with [`RemoveMine`](/docs/reference/owned-state/remove-mine).

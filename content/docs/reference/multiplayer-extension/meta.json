@@ -1,0 +1,22 @@
+{
+  "title": "MultiplayerExtension",
+  "pages": [
+    "---Properties---",
+    "id",
+    "version",
+    "---Methods---",
+    "add-chat-line",
+    "commit",
+    "hide-message",
+    "is-enabled-for-player",
+    "register-chat-command",
+    "register-command",
+    "register-event",
+    "register-owned-state",
+    "register-state",
+    "register-stream",
+    "request-context",
+    "show-message",
+    "teleport-player"
+  ]
+}

@@ -1,0 +1,17 @@
+---
+title: SessionContext
+api: SessionContext
+---
+
+## Example
+
+```csharp
+var gym = extension.RequestContext(new SessionContext
+{
+    RopeLinking = false,
+    PitonSync = false,
+});
+```
+
+Pass it to [`RequestContext`](/docs/reference/multiplayer-extension/request-context).
+See [run an activity of your own](/docs/modding/activities).

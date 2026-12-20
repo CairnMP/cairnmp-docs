@@ -1,0 +1,27 @@
+---
+title: Request
+api: HostCommandContext.Request
+runs: host
+---
+
+## Example
+
+```csharp
+var setPace = extension.RegisterCommand<PaceRequest>(
+    "set-pace", context =>
+    {
+        float perMinute = context.Request.MetersPerMinute;
+        if (!float.IsFinite(perMinute) || perMinute is < 1 or > 60)
+        {
+            context.Reject("Pick a pace between 1 and 60 m a minute.");
+            return;
+        }
+        context.SetForPlayer(pace, context.Sender.Id, perMinute);
+    });
+```
+
+## Notes
+
+The decoded request. A request that does not decode, or decodes to `null`, is
+refused before your handler runs. Validate every value before you use it: a
+modified client can send anything.

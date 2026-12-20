@@ -1,0 +1,14 @@
+{
+  "title": "OwnedState<T>",
+  "pages": [
+    "---Properties---",
+    "player-values",
+    "---Methods---",
+    "get-for-player",
+    "remove-mine",
+    "set-mine",
+    "try-get-for-player",
+    "---Events---",
+    "changed"
+  ]
+}

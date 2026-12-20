@@ -1,0 +1,29 @@
+{
+  "title": "MultiplayerApi",
+  "pages": [
+    "---Constants---",
+    "version",
+    "---Properties---",
+    "installed-version",
+    "is-connected",
+    "is-host",
+    "is-lobby-panel-open",
+    "is-session-ready",
+    "local-player",
+    "players",
+    "---Methods---",
+    "register-extension",
+    "try-get-lobby",
+    "try-get-player",
+    "try-get-player-pose",
+    "try-get-presence",
+    "try-open-lobby-panel",
+    "---Events---",
+    "extension-disabled",
+    "player-joined",
+    "player-left",
+    "player-presence-changed",
+    "session-ended",
+    "session-ready"
+  ]
+}

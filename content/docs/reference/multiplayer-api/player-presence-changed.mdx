@@ -1,0 +1,15 @@
+---
+title: PlayerPresenceChanged
+api: MultiplayerApi.PlayerPresenceChanged
+runs: shared
+---
+
+## Example
+
+```csharp
+MultiplayerApi.PlayerPresenceChanged += presence =>
+{
+    if (presence.Activity == PlayerActivity.Bivouac)
+        markers.Hide(presence.PlayerId);
+};
+```

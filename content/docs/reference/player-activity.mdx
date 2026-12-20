@@ -1,0 +1,23 @@
+---
+title: PlayerActivity
+api: PlayerActivity
+members:
+  Unknown: "CairnMP has not heard what the player is doing."
+  InMenu: "In the menus, not in a climb."
+  Loading: "Loading a scene."
+  InGame: "In the world, playing."
+  Bivouac: "Resting at a bivouac."
+---
+
+## Example
+
+```csharp
+string Label(PlayerActivity activity) => activity switch
+{
+    PlayerActivity.InGame => "climbing",
+    PlayerActivity.Bivouac => "at camp",
+    PlayerActivity.Loading => "loading",
+    PlayerActivity.InMenu => "in the menus",
+    _ => "",
+};
+```

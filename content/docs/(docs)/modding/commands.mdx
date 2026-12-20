@@ -1,0 +1,90 @@
+---
+title: Commands
+description: A player asks, the host checks the request and decides what changes.
+---
+
+A command carries a player's intent. Only the host runs its handler, on the game
+thread:
+
+```csharp
+var score = extension.RegisterState<int>("score");
+var scored = extension.RegisterEvent<int>("scored");
+
+var addScore = extension.RegisterCommand<int>("add-score", context =>
+{
+    if (context.Request is < 1 or > 10)
+    {
+        context.Reject("Score increment must be between 1 and 10.");
+        return;
+    }
+
+    score.TryGet(out var current);
+    context.Set(score, current + context.Request);
+    context.Broadcast(scored, context.Request);
+});
+```
+
+`context.Sender` is the player who sent the command; a client cannot claim to
+be someone else. `context.Request` comes from that player's machine.
+
+<Callout type="warn" title="Treat every request as untrusted">
+  A modified client can send any value. Check every field, and call `Reject`
+  rather than throwing: exceptions count toward the
+  [circuit breaker](/docs/modding/transactions#the-circuit-breaker).
+  `context.Request` is never `null`: CairnMP rejects a request that does not
+  decode, or decodes to `null`, before your handler runs.
+</Callout>
+
+## Send a command
+
+`Send` <Since v={2} /> delivers the host's decision to a callback, on the game
+thread:
+
+```csharp
+addScore.Send(2, result =>
+{
+    if (!result.Committed)
+        LoggerInstance.Warning($"Score refused: {result.Reason}");
+});
+```
+
+Use `Send(request)` without a callback when you do not need the answer: CairnMP
+logs a command that does not commit.
+
+| `CommandStatus` | Meaning |
+| --- | --- |
+| `Committed` | The host accepted the command and published its effects. |
+| `Rejected` | The handler called `Reject`, or CairnMP refused the command: unknown command, extension off for that player, payload too large, malformed request, rate limit reached, state limit reached. `Reason` says which. |
+| `Failed` | The request could not be serialized, or the handler threw. |
+| `TimedOut` | The host did not answer within 10 seconds. |
+| `Unavailable` | Not in a session, the host has not admitted this player yet, the session ended while waiting, or the extension was disabled for the session. |
+
+When the local player is the host, `Send` runs the handler and calls your
+callback before it returns. On a client, the callback runs once the host's
+answer arrives.
+
+The host answers at once, so the answer can arrive before a large state the
+command set: read new values in the state's `Changed` handler.
+
+`SendAsync` returns the same answer as a task; read
+[Stay on the game thread](/docs/modding/game-thread) before you await it.
+
+## Commit from the host
+
+The host can also commit an update on its own initiative, for example to reset
+a value when its session starts:
+
+```csharp
+if (MultiplayerApi.IsHost)
+    extension.Commit(context => context.Set(score, 0));
+```
+
+`Commit` returns a `CommandResult` right away. It returns `Unavailable` on a
+client.
+
+## Rate limit
+
+A player may send at most 120 calls to the same command every 10 seconds;
+further calls are `Rejected` until the window ends. Add your own cooldown in the
+handler when a command should be rarer than that, as the
+[team cheers example](/docs/examples/team-cheers#the-host-handler) does.

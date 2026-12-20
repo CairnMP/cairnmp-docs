@@ -1,0 +1,23 @@
+---
+title: LobbyWorld
+api: LobbyWorld
+members:
+  Kami: "Mount Kami, the story."
+  Lamu: "Lamu gym, a Summit-mode world of the *Deep Water* DLC."
+  Haken: "Haken, a Summit-mode world of the *Deep Water* DLC."
+  Ruka: "Ruka, a Summit-mode world of the *Deep Water* DLC."
+---
+
+See [destinations](/docs/hosting/destinations).
+
+## Example
+
+```csharp
+if (MultiplayerApi.TryGetLobby(out var lobby)
+    && lobby.World != LobbyWorld.Kami)
+{
+    extension.AddChatLine(
+        "This challenge is set on Kami: ask the host to pick it.");
+    return;
+}
+```

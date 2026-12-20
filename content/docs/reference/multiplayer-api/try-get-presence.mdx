@@ -1,0 +1,22 @@
+---
+title: TryGetPresence
+api: MultiplayerApi.TryGetPresence
+runs: shared
+---
+
+## Example
+
+```csharp
+if (MultiplayerApi.TryGetPresence(playerId, out var presence)
+    && presence.Activity == PlayerActivity.InGame)
+{
+    ShowMarker(playerId);
+}
+```
+
+## Notes
+
+`SceneName` is the last gameplay zone that player's game loaded, which is not
+always where they stand. Read
+[`TryGetPlayerPose`](/docs/reference/multiplayer-api/try-get-player-pose) to
+know where a player is.

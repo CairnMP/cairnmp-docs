@@ -1,0 +1,28 @@
+---
+title: MultiplayerExtension
+api: MultiplayerExtension
+---
+
+Your registered integration, returned by
+[`RegisterExtension`](/docs/reference/multiplayer-api/register-extension). It
+creates your commands, state, events and streams, and gives access to the chat,
+the screen and the host's tools.
+
+## Example
+
+```csharp
+var extension = MultiplayerApi.RegisterExtension(
+    new ExtensionRegistration(
+        "com.yourname.goals", new Version(1, 0, 0)));
+
+var score = extension.RegisterState<int>("score");
+var scored = extension.RegisterEvent<int>("scored");
+var addScore = extension.RegisterCommand<int>("add-score", context =>
+{
+    context.Set(score, score.Get() + context.Request);
+    context.Broadcast(scored, context.Request);
+});
+
+scored.Received += message =>
+    extension.AddChatLine($"+{message.Payload} points");
+```

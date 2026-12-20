@@ -1,0 +1,28 @@
+---
+title: Logs and crash reports
+description: Where CairnMP writes its logs, and what to share in a bug report.
+---
+
+CairnMP never uploads diagnostics. Everything below stays on your disk until you choose to share it.
+
+## Where the files are
+
+All paths are inside your Cairn installation folder.
+
+| File | What it holds |
+| --- | --- |
+| `MelonLoader/Latest.log` | The log of the last game session, from MelonLoader and every mod. |
+| `UserData/CairnMultiplayer/Logs/` | CairnMP's own session logs. The last 10 are kept, up to 20 MiB. |
+| `UserData/CairnMultiplayer/Crashes/CairnMP-crash-*.zip` | Crash reports. The last 5 are kept, up to 100 MiB. |
+
+## When CairnMP crashes
+
+After a fatal error, CairnMP stops multiplayer and its patches to the game, then writes a crash report. Cairn shows the report's path before it closes, when you ask or after 30 seconds. The archive holds the logs of that session; an oversized log is cut to its end.
+
+## More detail
+
+For a bug that is hard to catch, set `VerboseLogging = true` under `[Debug]` in `UserData/MelonPreferences.cfg`, reproduce the bug, then set it back to `false`.
+
+## Before you share a file
+
+Logs can hold your player name, the other players' names and parts of your session. Read the file and remove what you do not want to share before you post it.

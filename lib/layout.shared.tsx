@@ -1,12 +1,20 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { appName, gitConfig } from './shared';
+import { BrandTitle } from '@/components/brand';
+import { mainSiteUrl, modRepoUrl } from './shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
-      // JSX supported
-      title: appName,
+      title: <BrandTitle />,
     },
-    githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
+    githubUrl: modRepoUrl,
+    links: [
+      {
+        text: 'cairnmultiplayer.com',
+        url: mainSiteUrl,
+        external: true,
+        secondary: true,
+      },
+    ],
   };
 }

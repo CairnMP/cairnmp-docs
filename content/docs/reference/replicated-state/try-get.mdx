@@ -1,0 +1,11 @@
+---
+title: TryGet
+api: ReplicatedState.TryGet
+runs: shared
+---
+
+## Example
+
+```csharp
+if (round.TryGet(out var current)) ShowRound(current);
+```

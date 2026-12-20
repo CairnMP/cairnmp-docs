@@ -1,0 +1,22 @@
+---
+title: RegisterChatCommand
+api: MultiplayerExtension.RegisterChatCommand
+runs: local
+gameThread: true
+---
+
+## Example
+
+```csharp
+IDisposable scoreCommand = extension.RegisterChatCommand(
+    "score", "/score <player>", "Shows a player's score.",
+    args => ShowScore(args.Trim()));
+```
+
+## Notes
+
+- A name is 1 to 32 ASCII letters, digits, `-` or `_`. A name CairnMP or another
+  mod has is refused with an `InvalidOperationException`.
+- Register commands from `OnLateInitializeMelon` or later.
+- If the handler throws, the chat shows `/score failed.` and CairnMP logs the
+  exception under `[Extensions:<your id>]`.

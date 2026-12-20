@@ -1,0 +1,25 @@
+---
+title: "ReplicatedState<T>"
+api: ReplicatedState
+---
+
+A value the host owns and every peer reads, created by
+[`RegisterState`](/docs/reference/multiplayer-extension/register-state). It holds
+one global value and one value per player, and players who join later receive
+them all. See [replicated state](/docs/modding/state).
+
+## Example
+
+```csharp
+var round = extension.RegisterState<int>("round");
+var lap = extension.RegisterState<int>("lap");
+
+// Every peer reads and follows it.
+round.Changed += change =>
+    extension.ShowMessage("round", $"Round {change.Value}", 3f);
+int myLaps = lap.GetForPlayer(
+    MultiplayerApi.LocalPlayer.Id, fallback: 0);
+
+// Only the host writes it, in a command handler or in Commit.
+extension.Commit(context => context.Set(round, 1));
+```

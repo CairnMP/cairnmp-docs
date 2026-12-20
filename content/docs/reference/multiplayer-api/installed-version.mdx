@@ -1,0 +1,27 @@
+---
+title: InstalledVersion
+api: MultiplayerApi.InstalledVersion
+runs: shared
+---
+
+## Example
+
+```csharp
+if (MultiplayerApi.InstalledVersion < 2)
+{
+    LoggerInstance.Warning(
+        "This mod needs CairnMP with mod API 2 or later.");
+    return;
+}
+```
+
+## Notes
+
+`InstalledVersion` is new in API 2. A mod that must also run on API 1 reads the
+installed value by reflection instead:
+
+```csharp
+int installed = (int)typeof(MultiplayerApi)
+    .GetField(nameof(MultiplayerApi.Version))
+    .GetRawConstantValue();
+```

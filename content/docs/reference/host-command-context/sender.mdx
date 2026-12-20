@@ -1,0 +1,16 @@
+---
+title: Sender
+api: HostCommandContext.Sender
+runs: host
+---
+
+## Example
+
+```csharp
+context.SetForPlayer(score, context.Sender.Id, context.Request);
+```
+
+## Notes
+
+The sender comes from the session, not from the request: a player cannot claim
+to be someone else.

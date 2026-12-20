@@ -1,0 +1,24 @@
+---
+title: Versions
+description: Why everyone in a lobby needs the same build, and the mods a lobby needs.
+---
+
+## The same CairnMP for everyone
+
+Every player in a lobby must run a compatible CairnMP build. A lobby checks the full mod version, so in practice everyone runs exactly the same one. A player on another version cannot join, and reads why.
+
+Releases come on two channels:
+
+- **Stable**, for everyone.
+- **Beta**, to test new features early. A beta may change the network protocol, so a beta player cannot join a stable lobby, and the other way round.
+
+Each release says whether it changes the protocol in the [changelog](https://github.com/CairnMP/cairnmp-mod/blob/develop/CHANGELOG.md).
+
+## Mods a lobby needs
+
+Other mods can add their own multiplayer features through CairnMP. A mod decides whether players without it may still join:
+
+- An **optional** mod lets anyone join. Its features only work between the players who have it.
+- A **required** mod refuses players who do not have it, or who have a version it does not accept.
+
+A player refused because of a mod reads which mod is missing or does not match, and which versions each side has.
