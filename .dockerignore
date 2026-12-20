@@ -1,0 +1,11 @@
+# Dotfiles and dot folders: .git, .next, .source, .env*, editor settings.
+.*
+node_modules
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+/coverage
+/out
+/build
+Dockerfile
+*.md

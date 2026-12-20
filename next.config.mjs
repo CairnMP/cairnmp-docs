@@ -5,6 +5,9 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  // The Docker image sets NEXT_OUTPUT=standalone to ship the small server in
+  // .next/standalone. Without it, npm run start serves .next as usual.
+  output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined,
   async redirects() {
     // The documentation home is /docs, as on docs.fivem.net.
     return [{ source: '/', destination: '/docs', permanent: false }];

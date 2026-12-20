@@ -26,6 +26,19 @@ Then open <http://localhost:3000>.
 | `npm run api:sync` | Reads the API from a cairnmp-mod checkout and updates the reference |
 | `npm run api:check` | Fails when the reference is behind that checkout |
 
+## Deploy it
+
+The `Dockerfile` builds the site and serves it with the standalone Next.js
+server on port 3000, as the unprivileged `node` user:
+
+```bash
+docker build -t cairnmp-docs .
+docker run --rm -p 3000:3000 cairnmp-docs
+```
+
+The build needs the network, to install the packages and fetch the Google
+fonts. Set `PORT` to listen on another port.
+
 ## Write a page
 
 Pages are MDX files under `content/docs/`. The site has two tabs:
