@@ -15,7 +15,7 @@ export const guideUrl = `${mainSiteUrl}/guide`;
 export const gitConfig = {
   user: 'CairnMP',
   repo: 'cairnmp-docs',
-  branch: 'main',
+  branch: 'master',
 };
 
 const getImageUrl = createGetUrl(docsImageRoute);
