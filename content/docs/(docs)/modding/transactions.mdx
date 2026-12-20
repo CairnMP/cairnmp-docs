@@ -36,8 +36,8 @@ Each exception from a handler, a `Commit` callback, an `AfterCommit` action, or
 a state or event from the host that fails to deserialize counts as one failure
 for your extension.
 
-A malformed request from a client, or a commit that would go over the 4 MiB
-state limit, does not count: it is rejected, so one modified client cannot
+A malformed request from a client, a value an owned state's check throws on,
+or a commit that would go over the 4 MiB state limit, does not count: it is rejected, so one modified client cannot
 switch your extension off for the whole lobby.
 
 A successful command resets the count. After three failures in a row, CairnMP
@@ -47,6 +47,8 @@ reason.
 
 - A disabled host answers further commands with `Unavailable`.
 - A disabled client ignores the extension's state and events.
+- A disabled extension keeps the [contexts](/docs/modding/activities) it
+  holds until you dispose them.
 - Exceptions thrown by your own `Changed` and `Received` subscribers are logged
   but do not count.
 

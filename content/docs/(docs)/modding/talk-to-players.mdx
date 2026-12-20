@@ -5,9 +5,10 @@ status: API 2
 ---
 
 Your mod can write in CairnMP's chat, add its own chat commands, and show short
-lines on screen. All of it stays on the local player's screen: send an
-[event](/docs/modding/events) or replicate [state](/docs/modding/state) to
-reach the others. Call these on the game thread.
+lines on screen, in a session or in solo. All of it stays on the local
+player's screen: send an [event](/docs/modding/events) or replicate
+[state](/docs/modding/state) to reach the others. Call these on the game
+thread.
 
 ```csharp
 extension.AddChatLine("Round 2 starts in 10 seconds.");
@@ -35,6 +36,8 @@ handler receives the text after the name.
   another mod has is refused with an `InvalidOperationException`.
 - Register commands once CairnMP has started, from `OnLateInitializeMelon` or
   later. Dispose the result to remove the command.
+- Outside a session, `Enter` opens the chat in play only while at least one
+  mod has a command, so solo play without such a mod is unchanged.
 - If the handler throws, the chat shows `/score failed.` and CairnMP logs the
   exception under `[Extensions:<your id>]`.
 
@@ -43,7 +46,8 @@ handler receives the text after the name.
 `ShowMessage` shows a line at the top left of the screen for the given number
 of seconds. Showing the same ID again replaces it. Message IDs follow the
 [contract ID rules](/docs/modding/extensions) and belong to your mod: they
-never reach CairnMP's messages or another mod's.
+never reach CairnMP's messages or another mod's. When a session ends, CairnMP
+clears the screen lines, yours included.
 
 ## Text
 

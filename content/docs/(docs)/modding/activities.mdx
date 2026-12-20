@@ -28,7 +28,7 @@ private void LeaveGym()
 
 | Function | On, the default | Off |
 | --- | --- | --- |
-| `RopeLinking` | The rope control ties and unties the climber, and its prompt shows. | The control and its prompt do nothing. The rope's own safety, which unties a climber who leaves or dies, stays on. |
+| `RopeLinking` | The rope control ties the climber to a teammate, and its prompt shows. | The control no longer ties the climber in, and its prompt stays hidden. It still unties them, the cut prompt still shows, and the rope's own safety, which unties a climber who leaves or dies, stays on. A teammate can still tie in to them. |
 | `HeldDeaths` | A death waits on the death screen while a teammate can still help. | The death plays out at once, as in solo, and the lobby hears the climber is out. |
 | `PitonSync` | The climber's pitons reach the lobby, and the other climbers' pitons show. | CairnMP does neither. Pitons still on the wall when it turns back on reach the lobby then: take your activity's pitons off before you dispose the context. |
 
@@ -38,5 +38,5 @@ private void LeaveGym()
   as one of them turns it off.
 - A context changes the local player's game only. If the other players' games
   must know, share it, for instance in an [owned state](/docs/modding/owned-state).
-- While the circuit breaker has your mod switched off, its contexts do not
-  count.
+- The [circuit breaker](/docs/modding/transactions#the-circuit-breaker) stops
+  only your mod's traffic: the contexts it holds stay until you dispose them.

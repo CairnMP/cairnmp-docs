@@ -23,6 +23,8 @@ status.Changed += change => RefreshCard(change.ScopePlayerId);
 The check runs on the host, on the game thread. Return `null` to accept the
 value, or the reason to refuse it: `SetMine`'s callback receives it as a
 `Rejected` result. Without a check, the host stores any value that decodes.
+A check that throws refuses the value and is logged, without counting toward
+the [circuit breaker](/docs/modding/transactions#the-circuit-breaker).
 
 ## Write your value
 

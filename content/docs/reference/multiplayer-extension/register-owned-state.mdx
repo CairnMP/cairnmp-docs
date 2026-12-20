@@ -15,4 +15,5 @@ var status = extension.RegisterOwnedState<GymStatus>("status",
 ## Notes
 
 The check runs on the host, on the game thread. Without one, the host stores
-any value that decodes. See [owned state](/docs/modding/owned-state).
+any value that decodes. A check that throws refuses the value, and does not
+count toward the circuit breaker. See [owned state](/docs/modding/owned-state).

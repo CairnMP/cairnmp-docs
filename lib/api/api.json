@@ -1,6 +1,6 @@
 {
   "source": {
-    "commit": "a6687c4",
+    "commit": "63e4d7b",
     "dirty": false
   },
   "version": 2,
@@ -942,13 +942,13 @@
           "kind": "property",
           "static": false,
           "since": 2,
-          "summary": "The rope control ties the local climber to a teammate and unties them, and its prompt shows. Off, the control and the prompt do nothing. The rope's own safety, which unties a climber who leaves or dies, stays on.",
+          "summary": "The rope control ties the local climber to a teammate, and its prompt shows. Off, the control no longer ties them in and the prompt stays hidden. It still unties them, the cut prompt still shows, and the rope's own safety, which unties a climber who leaves or dies, stays on. A teammate can still tie in to them.",
           "overloads": [
             {
               "signature": "public bool RopeLinking { get; init; } = true;",
               "type": "bool",
               "value": "true",
-              "summary": "The rope control ties the local climber to a teammate and unties them, and its prompt shows. Off, the control and the prompt do nothing. The rope's own safety, which unties a climber who leaves or dies, stays on.",
+              "summary": "The rope control ties the local climber to a teammate, and its prompt shows. Off, the control no longer ties them in and the prompt stays hidden. It still unties them, the cut prompt still shows, and the rope's own safety, which unties a climber who leaves or dies, stays on. A teammate can still tie in to them.",
               "since": 2
             }
           ]
@@ -2361,12 +2361,12 @@
           "kind": "method",
           "static": false,
           "since": 2,
-          "summary": "Adds \"/name\" to the local player's chat. /help lists it with its usage and description, and Tab completes each <player> the usage names. `run` receives the text after the name, on the game thread. A name CairnMP or another mod has is refused. Dispose the result to remove the command. Game thread only.",
+          "summary": "Adds \"/name\" to the local player's chat. /help lists it with its usage and description, and Tab completes each <player> the usage names. `run` receives the text after the name, on the game thread. A name CairnMP or another mod has is refused. Outside a session, the chat opens while a mod has a command. Dispose the result to remove the command. Game thread only.",
           "overloads": [
             {
               "signature": "public IDisposable RegisterChatCommand(\n    string name,\n    string usage,\n    string description,\n    Action<string> run)",
               "type": "IDisposable",
-              "summary": "Adds \"/name\" to the local player's chat. /help lists it with its usage and description, and Tab completes each <player> the usage names. `run` receives the text after the name, on the game thread. A name CairnMP or another mod has is refused. Dispose the result to remove the command. Game thread only.",
+              "summary": "Adds \"/name\" to the local player's chat. /help lists it with its usage and description, and Tab completes each <player> the usage names. `run` receives the text after the name, on the game thread. A name CairnMP or another mod has is refused. Outside a session, the chat opens while a mod has a command. Dispose the result to remove the command. Game thread only.",
               "params": [
                 {
                   "name": "name",
